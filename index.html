@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="N.Ed 對數">
+  <meta name="theme-color" content="#0f172a">
+  <title>N.Ed 題庫對數與快修工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%2334d399' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='72' font-family='sans-serif' font-weight='bold' fill='%2334d399'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS -->
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=TzRYr4qA0nRsiYVwmCKkECRi0rPLhm9UfHFZ-CRM_2mp9xdj6z-Dk4kBZ4R-gBbab_jL4JntBXu4VLt5bAWNAeC4n9CWHdXALRsSHj3xZwT51KrZsQZGudRl1am-97fzUKcpBk7AfWfnS23Dp-K7OMentF7k6Fsoa4fCqV0VDWTX2JKyjf2ExMkXxC9xU-ktw-liMOsMDm45yMjtNRGmZ9uRkgWBKs3BM5_sm6_p0oGkwFH1KFP9U_cx7ENIXLJzLb2xjdFCV112YfLO20wdHcBGFGUwYs97gnhW1Ap5zmr1Loi-DOAlkYCeWoqXpEEa" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaE1UZzFZelF6TlRFek1UWmpZV05pTURBd05qWXpORGt5TnpSaVltSTJaakF4WVdZNU9UYzRNekV5TXpBNU5UZ1NDeElIRU5YUjZxcVNDaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX 0.16.9 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+    html, body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    .pb-safe { padding-bottom: calc(0.65rem + var(--safe-bottom)); }
+    .pt-safe { padding-top: var(--safe-top); }
+    .katex { font-size: 1.04em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; margin: 0.45em 0; padding: 2px 0; }
+    .math-render {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.65;
+    }
+    .fig-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .fig-card img {
+      max-height: 260px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      display: block;
+      border-radius: 0.375rem;
+      cursor: zoom-in;
+      background: #fff;
+    }
+    .latex-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+    .latex-chip:active { background: #cbd5e1; transform: scale(0.96); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    textarea.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================= 登入／連線畫面 ======================= -->
+  <div id="login-screen" class="hidden min-h-screen bg-slate-900 text-white flex items-center justify-center p-5">
+    <div class="w-full max-w-md bg-slate-800/95 border border-slate-700 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-xl font-bold">✓</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">N.Ed 題庫對數與快修</h1>
+          <p class="text-xs text-slate-400">手機零碎對數 · 輕改即存 · 電腦 AI 清倉</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed mb-5 bg-slate-900/60 border border-slate-700 rounded-xl p-3">
+        本網頁為純前端空殼，不含任何題庫或密碼。首次使用請輸入你的 Apps Script Web App 網址（結尾 <code class="text-sky-300">/exec</code>）及自訂密鑰，資料只儲存在此裝置瀏覽器。
+      </p>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Google Apps Script Web App 網址</label>
+          <input id="login-url" type="url" required placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full rounded-xl bg-slate-900 border border-slate-600 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">個人密鑰 (Access Key)</label>
+          <div class="relative">
+            <input id="login-key" type="password" required placeholder="輸入你在 Code.gs 設定的 ACCESS_KEY"
+              class="w-full rounded-xl bg-slate-900 border border-slate-600 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 pr-16 text-sm text-white placeholder-slate-500">
+            <button type="button" id="toggle-key-vis" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-2 py-1">顯示</button>
+          </div>
+        </div>
+        <div id="login-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-700/60 rounded-xl p-3 leading-relaxed"></div>
+        <button id="login-submit" type="submit"
+          class="w-full bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-bold rounded-xl py-3 text-sm transition flex items-center justify-center gap-2">
+          <span>連線並開始核對</span>
+        </button>
+      </form>
+      <p class="mt-4 text-[11px] text-slate-500 text-center">零月費 · 讀寫分離快照保護 · 支援 iOS / Android 加入主畫面</p>
+    </div>
+  </div>
+
+  <!-- ======================= 主應用程式 ======================= -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col min-h-screen">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md pt-safe">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 h-12 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-sm shrink-0">✓</div>
+          <span class="font-bold text-sm tracking-tight truncate hidden sm:inline">N.Ed 題庫對數</span>
+          <span id="hdr-folder" class="text-[11px] bg-slate-800 border border-slate-700 text-slate-300 px-2 py-0.5 rounded-full truncate max-w-[130px] sm:max-w-[190px]">未連線</span>
+        </div>
+
+        <nav class="flex items-center gap-1">
+          <button data-tab="files" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">題庫</button>
+          <button data-tab="review" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">核對</button>
+          <button data-tab="flagged" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+            <span>待修</span>
+            <span id="hdr-flag-badge" class="hidden bg-amber-500 text-slate-950 font-bold text-[10px] px-1.5 py-0.2 rounded-full leading-tight">0</span>
+          </button>
+          <button data-tab="settings" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-semibold transition" title="設定">⚙️</button>
+        </nav>
+
+        <button id="sync-pill" class="flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 hover:bg-slate-700 transition shrink-0">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="sync-label" class="hidden xs:inline sm:inline">已同步</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ TAB 1：題庫列表 ============ -->
+    <main id="tab-files" class="tab-panel flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+      <!-- 繼續上次 -->
+      <div id="resume-card" class="hidden bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] uppercase tracking-wider text-indigo-100 font-semibold">上次核對斷點</div>
+          <div id="resume-title" class="font-bold text-sm sm:text-base truncate mt-0.5">—</div>
+          <div id="resume-sub" class="text-xs text-indigo-100 mt-0.5">—</div>
+        </div>
+        <button id="resume-btn" class="bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 shadow">繼續</button>
+      </div>
+
+      <!-- 搜尋與重整 -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <input id="file-search" type="search" placeholder="搜尋課題或檔名（例：Circle、Ch08、Limits）…"
+            class="w-full bg-white border border-slate-300 rounded-xl pl-3.5 pr-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+        </div>
+        <button id="btn-refresh-files" class="bg-white border border-slate-300 hover:bg-slate-50 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 flex items-center justify-center gap-1.5 shrink-0">
+          <span>↻</span><span>重新掃描</span>
+        </button>
+      </div>
+
+      <!-- 年級篩選膠囊 -->
+      <div id="grade-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- 檔案列表 -->
+      <div id="files-list" class="space-y-3"></div>
+      <div id="files-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500 text-sm">
+        找不到符合條件的題庫 JSON 檔案。
+      </div>
+    </main>
+
+    <!-- ============ TAB 2：核對模式（手機刷題卡＋桌面大字核對） ============ -->
+    <main id="tab-review" class="tab-panel hidden flex-1 flex flex-col">
+      <!-- 核對工具子列 -->
+      <div class="sticky top-12 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="btn-back-files" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg bg-slate-100 shrink-0">← 列表</button>
+            <div class="min-w-0">
+              <div id="rev-filename" class="text-xs font-bold text-slate-800 truncate max-w-[140px] sm:max-w-[260px]">未選擇檔案</div>
+              <div class="flex items-center gap-1 text-[11px] text-slate-500">
+                <span>第</span>
+                <input id="rev-jump" type="number" min="1" class="w-12 text-center border border-slate-300 rounded px-1 py-0.2 text-xs text-slate-800 font-semibold">
+                <span id="rev-total">/ 0 題</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <select id="rev-filter" class="text-xs bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 font-medium text-slate-700 max-w-[110px]">
+              <option value="all">全部題目</option>
+              <option value="unchecked">未核對</option>
+              <option value="flagged">已標大修</option>
+              <option value="issues">有系統警示</option>
+              <option value="hasfig">有配圖</option>
+            </select>
+            <button id="btn-lang" class="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg px-2.5 py-1">雙語</button>
+            <button id="btn-toggle-sol" class="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded-lg px-2.5 py-1">詳解</button>
+          </div>
+        </div>
+        <!-- 進度細條 -->
+        <div class="w-full h-1 bg-slate-200">
+          <div id="rev-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- 題卡主體 -->
+      <div class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-3 pb-28">
+        <div id="rev-no-file" class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-sm">
+          請先喺「題庫」分頁揀一個 JSON 檔案開始核對。
+        </div>
+
+        <article id="rev-card" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <!-- 題目狀態標頭 -->
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="q-num-badge" class="bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md">Q1</span>
+              <span id="q-type-badge" class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-md">MC</span>
+              <span id="q-level-badge" class="bg-violet-100 text-violet-800 text-[11px] font-bold px-2 py-0.5 rounded-md">Level 1</span>
+              <span id="q-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md">未核對</span>
+            </div>
+            <button id="q-id-copy" class="text-[11px] font-mono text-slate-500 hover:text-indigo-600 truncate max-w-[180px] sm:max-w-[260px]" title="點擊複製題目 ID">—</button>
+          </div>
+
+          <!-- 已被標記大修提示條 -->
+          <div id="q-flagged-banner" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-900 text-xs leading-relaxed"></div>
+
+          <!-- 系統自動健康檢查提示 -->
+          <div id="q-issues-bar" class="hidden px-4 py-2 bg-rose-50 border-b border-rose-200 flex flex-wrap gap-1.5"></div>
+
+          <!-- 題幹區域 -->
+          <div class="p-4 space-y-4">
+            <div id="q-content-wrap" class="space-y-3"></div>
+            <!-- 未被 {{fig_ref}} 引用的附圖 -->
+            <div id="q-extra-figs" class="hidden pt-2 border-t border-dashed border-slate-200"></div>
+          </div>
+
+          <!-- 短答速對條 (shortAnswer) -->
+          <div class="mx-4 mb-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide mb-0.5">快速答案 (shortAnswer)</div>
+              <div id="q-short-answer" class="math-render text-sm sm:text-base font-bold text-emerald-950">—</div>
+            </div>
+            <button id="btn-copy-q-ai" class="text-[11px] font-semibold bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 rounded-lg px-2.5 py-1.5 shrink-0">複製給 AI</button>
+          </div>
+
+          <!-- 可收摺詳解步驟 -->
+          <div class="border-t border-slate-200">
+            <button id="btn-solution-accordion" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-700 hover:bg-slate-50">
+              <span>展開／收摺詳細解題步驟</span>
+              <span id="sol-chevron">▾</span>
+            </button>
+            <div id="q-solution-wrap" class="hidden px-4 pb-4 space-y-3 border-t border-slate-100 pt-3"></div>
+          </div>
+
+          <!-- 來源與分類小字 -->
+          <div id="q-meta-foot" class="px-4 py-2 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap justify-between gap-2"></div>
+        </article>
+
+        <!-- 電腦快捷鍵提示 -->
+        <p class="hidden lg:block text-center text-[11px] text-slate-400 mt-3">
+          快捷鍵：<kbd class="px-1.5 py-0.5 bg-white border rounded">←</kbd>/<kbd class="px-1.5 py-0.5 bg-white border rounded">→</kbd> 上/下題 ·
+          <kbd class="px-1.5 py-0.5 bg-white border rounded">Space</kbd> 展開詳解 ·
+          <kbd class="px-1.5 py-0.5 bg-white border rounded">O</kbd> 冇錯並跳下題 ·
+          <kbd class="px-1.5 py-0.5 bg-white border rounded">E</kbd> 輕改 ·
+          <kbd class="px-1.5 py-0.5 bg-white border rounded">F</kbd> 標記大修
+        </p>
+      </div>
+
+      <!-- 底部單手操作列 -->
+      <div id="review-bottom-bar" class="hidden fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg pb-safe pt-2 px-2">
+        <div class="max-w-4xl mx-auto flex items-center gap-1.5">
+          <button id="btn-prev" class="w-11 h-12 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-xl flex items-center justify-center shrink-0">‹</button>
+          <button id="btn-mark-ok" class="flex-1 h-12 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm">
+            <span>✅</span><span>冇錯</span>
+          </button>
+          <button id="btn-quick-edit" class="flex-1 h-12 rounded-xl bg-indigo-600 active:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm">
+            <span>✏️</span><span>輕改</span>
+          </button>
+          <button id="btn-flag" class="flex-1 h-12 rounded-xl bg-amber-500 active:bg-amber-600 text-slate-950 font-bold text-sm flex items-center justify-center gap-1 shadow-sm">
+            <span>🚩</span><span>大修</span>
+          </button>
+          <button id="btn-next" class="w-11 h-12 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-xl flex items-center justify-center shrink-0">›</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ TAB 3：跨檔案「待大修」清倉工作台（電腦左右分欄） ============ -->
+    <main id="tab-flagged" class="tab-panel hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base font-bold text-slate-800">🚩 待大修清倉總表</h2>
+          <span id="flag-total-pill" class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">0 題</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="flag-filter-grade" class="text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+            <option value="">全部年級</option>
+          </select>
+          <select id="flag-filter-tag" class="text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+            <option value="">全部標籤</option>
+          </select>
+          <label class="flex items-center gap-1 text-xs text-slate-600 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 cursor-pointer">
+            <input id="flag-show-resolved" type="checkbox"> 含已解決
+          </label>
+          <button id="btn-refresh-flags" class="text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-50 rounded-lg px-3 py-1.5">↻ 刷新</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- 左欄：清單 -->
+        <div id="flag-list-col" class="lg:col-span-4 space-y-2 max-h-[75vh] overflow-y-auto pr-0.5"></div>
+
+        <!-- 右欄：清倉編輯區（桌面固定並排；手機選題後顯示） -->
+        <div id="flag-workspace-col" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-h-[380px]">
+          <div id="flag-ws-empty" class="p-10 text-center text-slate-400 text-sm">
+            從左側點選任何一題「待大修」題目，即可左右對照修改、或一鍵複製畀 AI 改完貼返入嚟儲存結案。
+          </div>
+
+          <div id="flag-ws-body" class="hidden flex flex-col">
+            <!-- 黃色手機備註置頂橫幅 -->
+            <div class="bg-amber-50 border-b border-amber-200 px-4 py-3 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="flag-ws-back" class="lg:hidden text-xs font-semibold bg-white border border-amber-300 text-amber-900 rounded px-2 py-0.5">← 返回清單</button>
+                  <span id="fw-grade" class="text-[11px] font-bold bg-slate-800 text-white px-2 py-0.5 rounded">—</span>
+                  <span id="fw-file" class="text-xs font-bold text-slate-800">—</span>
+                  <span id="fw-qid" class="text-[11px] font-mono text-slate-600">—</span>
+                </div>
+                <span id="fw-time" class="text-[11px] text-amber-800">—</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="fw-tags" class="text-[11px] font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">未分類</span>
+                <span id="fw-note" class="text-xs text-amber-950 font-medium">（無備註）</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="fw-btn-copy-ai" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg">📋 複製畀 AI 改</button>
+                <button id="fw-btn-paste-ai" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg">📥 貼上 JSON 套用</button>
+                <button id="fw-btn-mode" class="text-xs font-semibold bg-white border border-slate-300 text-slate-700 px-2.5 py-1.5 rounded-lg">切換 Raw JSON</button>
+                <button id="fw-btn-open-review" class="text-xs font-semibold bg-white border border-slate-300 text-slate-700 px-2.5 py-1.5 rounded-lg">在核對頁開啟</button>
+              </div>
+            </div>
+
+            <!-- 編輯＋即時預覽 -->
+            <div id="fw-loading" class="hidden p-10 text-center text-slate-500 text-sm">載入原題最新內容中…</div>
+            <div id="fw-editor-area" class="p-4 space-y-4">
+              <!-- 結構化模式 -->
+              <div id="fw-structured" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="space-y-3">
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">題型</label>
+                      <select id="fw-type" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
+                        <option value="">(留空)</option>
+                        <option value="MC">MC</option>
+                        <option value="CQ">CQ</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">難度</label>
+                      <select id="fw-level" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
+                        <option value="Level 1">Level 1</option>
+                        <option value="Level 2">Level 2</option>
+                        <option value="Level 3">Level 3</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">課題 Topic</label>
+                      <input id="fw-topic" type="text" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-mono">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">shortAnswer（短答）</label>
+                    <input id="fw-short" type="text" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs mono">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">content_en（英文題幹）</label>
+                    <textarea id="fw-cen" rows="4" class="w-full border border-slate-300 rounded-lg p-2.5 mono"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">content_zh（中文題幹）</label>
+                    <textarea id="fw-czh" rows="4" class="w-full border border-slate-300 rounded-lg p-2.5 mono"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">answer_en（英文詳解）</label>
+                    <textarea id="fw-aen" rows="5" class="w-full border border-slate-300 rounded-lg p-2.5 mono"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">answer_zh（中文詳解）</label>
+                    <textarea id="fw-azh" rows="5" class="w-full border border-slate-300 rounded-lg p-2.5 mono"></textarea>
+                  </div>
+                </div>
+
+                <!-- 右欄：即時 KaTeX 預覽 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                  <div class="text-xs font-bold text-slate-700 border-b border-slate-200 pb-1.5 flex items-center justify-between">
+                    <span>即時渲染預覽 (KaTeX)</span>
+                    <span id="fw-fig-count" class="text-[11px] font-normal text-slate-500">0 圖</span>
+                  </div>
+                  <div class="space-y-2.5 text-sm">
+                    <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+                      <div class="text-[10px] font-bold text-slate-400 mb-1">EN 題目</div>
+                      <div id="fw-prev-cen" class="math-render"></div>
+                    </div>
+                    <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+                      <div class="text-[10px] font-bold text-slate-400 mb-1">ZH 題目</div>
+                      <div id="fw-prev-czh" class="math-render"></div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-lg border border-emerald-200 px-2.5 py-1.5">
+                      <span class="text-[10px] font-bold text-emerald-700 mr-1.5">shortAnswer:</span>
+                      <span id="fw-prev-short" class="math-render font-bold text-emerald-950"></span>
+                    </div>
+                    <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+                      <div class="text-[10px] font-bold text-slate-400 mb-1">EN 詳解</div>
+                      <div id="fw-prev-aen" class="math-render text-xs"></div>
+                    </div>
+                    <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+                      <div class="text-[10px] font-bold text-slate-400 mb-1">ZH 詳解</div>
+                      <div id="fw-prev-azh" class="math-render text-xs"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Raw JSON 模式 -->
+              <div id="fw-raw-wrap" class="hidden space-y-2">
+                <p class="text-xs text-slate-500">直接編輯單題 JSON（<code>id</code> 與 <code>figures</code> 寫入時受後端鎖定保護，不會意外刪除）。</p>
+                <textarea id="fw-raw-json" rows="20" class="w-full border border-slate-300 rounded-xl p-3 mono bg-slate-900 text-emerald-200"></textarea>
+                <button id="fw-raw-apply" class="text-xs font-bold bg-slate-800 text-white px-3 py-1.5 rounded-lg">套用 Raw JSON 至預覽</button>
+              </div>
+            </div>
+
+            <!-- 清倉底部儲存條 -->
+            <div class="bg-slate-50 border-t border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input id="fw-sync-legacy" type="checkbox" checked> 同步更新舊欄位 content / answer
+              </label>
+              <div class="flex items-center gap-2">
+                <button id="fw-btn-dismiss" class="text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3 py-2 rounded-xl">免改直接結案</button>
+                <button id="fw-btn-save" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl shadow-sm">💾 儲存並結案</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ TAB 4：設定與離線佇列 ============ -->
+    <main id="tab-settings" class="tab-panel hidden flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <h2 class="text-sm font-bold text-slate-800">連線狀態</h2>
+        <div class="text-xs text-slate-600 space-y-1">
+          <div>根資料夾：<span id="set-folder" class="font-semibold text-slate-900">—</span></div>
+          <div>追蹤總表：<span id="set-sheet" class="font-semibold text-slate-900">—</span></div>
+          <div>Web App：<span id="set-url" class="font-mono text-[11px] break-all text-slate-500">—</span></div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="btn-test-ping" class="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl px-3.5 py-2">測試連線</button>
+          <button id="btn-logout" class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded-xl px-3.5 py-2">登出並清除此裝置密鑰</button>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <h2 class="text-sm font-bold text-slate-800">對數偏好</h2>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex items-center justify-between">
+            <span>預設顯示語言</span>
+            <select id="pref-lang" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5">
+              <option value="bi">中英雙語</option>
+              <option value="zh">只睇中文</option>
+              <option value="en">只睇英文</option>
+            </select>
+          </div>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span>預設展開詳解步驟</span>
+            <input id="pref-expand-sol" type="checkbox" class="w-4 h-4 accent-indigo-600">
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span>按「冇錯 / 標大修 / 輕改儲存」自動跳下一題</span>
+            <input id="pref-auto-next" type="checkbox" class="w-4 h-4 accent-indigo-600">
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span>修改時同步更新舊欄位 content / answer</span>
+            <input id="pref-sync-legacy" type="checkbox" class="w-4 h-4 accent-indigo-600">
+          </label>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-800">離線待同步佇列</h2>
+          <span id="set-queue-count" class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">0 筆</span>
+        </div>
+        <p class="text-xs text-slate-500">地鐵無訊號時的「冇錯、輕改、大修」操作會自動暫存在此裝置，有網時一鍵同步。</p>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-sync-now" class="text-xs font-bold bg-emerald-600 text-white rounded-xl px-3.5 py-2">立即同步佇列</button>
+          <button id="btn-export-queue" class="text-xs font-semibold bg-white border border-slate-300 rounded-xl px-3.5 py-2">匯出待傳備份 JSON</button>
+          <button id="btn-clear-queue" class="text-xs font-semibold bg-white border border-rose-200 text-rose-700 rounded-xl px-3.5 py-2">清空佇列</button>
+        </div>
+        <div id="set-queue-list" class="text-[11px] font-mono text-slate-500 space-y-1 max-h-40 overflow-y-auto"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================= 輕改即存 Drawer / Modal ======================= -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-3xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-indigo-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm">✏️ 輕改即存（即時寫回原 JSON）</h3>
+          <div id="em-subtitle" class="text-[11px] text-indigo-200 font-mono">—</div>
+        </div>
+        <button id="em-close" class="w-8 h-8 rounded-lg hover:bg-white/20 text-lg leading-none">×</button>
+      </div>
+
+      <!-- 編輯子分頁 -->
+      <div class="flex border-b border-slate-200 bg-slate-50 text-xs font-bold">
+        <button data-etab="en" class="edit-tab flex-1 py-2.5 border-b-2">EN 英文</button>
+        <button data-etab="zh" class="edit-tab flex-1 py-2.5 border-b-2">中 繁中</button>
+        <button data-etab="meta" class="edit-tab flex-1 py-2.5 border-b-2">短答／屬性</button>
+        <button data-etab="preview" class="edit-tab flex-1 py-2.5 border-b-2">👁 預覽</button>
+      </div>
+
+      <!-- LaTeX 快捷輸入列 -->
+      <div id="em-latex-bar" class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" class="latex-chip" data-ins="\frac{}{} ">\frac</button>
+        <button type="button" class="latex-chip" data-ins="^2">^2</button>
+        <button type="button" class="latex-chip" data-ins="\sqrt{}">\sqrt</button>
+        <button type="button" class="latex-chip" data-ins="^\circ">°</button>
+        <button type="button" class="latex-chip" data-ins="\angle ">∠</button>
+        <button type="button" class="latex-chip" data-ins="\triangle ">△</button>
+        <button type="button" class="latex-chip" data-ins="\pm ">±</button>
+        <button type="button" class="latex-chip" data-ins="\pi ">π</button>
+        <button type="button" class="latex-chip" data-ins="\parallel ">∥</button>
+        <button type="button" class="latex-chip" data-ins="\perp ">⊥</button>
+        <button type="button" class="latex-chip" data-ins="\overparen{}">⌒</button>
+        <button type="button" class="latex-chip" data-ins="$">$..$</button>
+        <button type="button" class="latex-chip" data-ins="<br>">&lt;br&gt;</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- EN -->
+        <div id="etab-en" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">content_en（英文題幹）</label>
+            <textarea id="em-cen" rows="4" class="w-full border border-slate-300 rounded-xl p-2.5 mono focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">answer_en（英文詳解）</label>
+            <textarea id="em-aen" rows="6" class="w-full border border-slate-300 rounded-xl p-2.5 mono focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+        <!-- ZH -->
+        <div id="etab-zh" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">content_zh（中文題幹）</label>
+            <textarea id="em-czh" rows="4" class="w-full border border-slate-300 rounded-xl p-2.5 mono focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">answer_zh（中文詳解）</label>
+            <textarea id="em-azh" rows="6" class="w-full border border-slate-300 rounded-xl p-2.5 mono focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+        <!-- Meta -->
+        <div id="etab-meta" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">shortAnswer（短答，支援 $LaTeX$）</label>
+            <input id="em-short" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mono focus:border-indigo-500 focus:outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">難度 Level</label>
+              <select id="em-level" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                <option value="Level 1">Level 1</option>
+                <option value="Level 2">Level 2</option>
+                <option value="Level 3">Level 3</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">題型 questionType</label>
+              <select id="em-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                <option value="">(留空)</option>
+                <option value="MC">MC</option>
+                <option value="CQ">CQ</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">課題 taxonomy.topic</label>
+            <input id="em-topic" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mono text-xs focus:border-indigo-500 focus:outline-none">
+          </div>
+        </div>
+        <!-- Preview -->
+        <div id="etab-preview" class="hidden space-y-3 text-sm">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[10px] font-bold text-emerald-700 mb-0.5">shortAnswer</div>
+            <div id="em-prev-short" class="math-render font-bold"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-500 mb-1">EN 題目</div>
+            <div id="em-prev-cen" class="math-render"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-500 mb-1">ZH 題目</div>
+            <div id="em-prev-czh" class="math-render"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-500 mb-1">EN 詳解</div>
+            <div id="em-prev-aen" class="math-render text-xs"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-500 mb-1">ZH 詳解</div>
+            <div id="em-prev-azh" class="math-render text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 pb-safe space-y-2">
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="em-sync-legacy" type="checkbox" checked class="accent-indigo-600"> 同步舊欄位 content/answer</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="em-auto-next" type="checkbox" checked class="accent-indigo-600"> 儲存後跳下一題</label>
+        </div>
+        <div class="flex gap-2">
+          <button id="em-cancel" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700">取消</button>
+          <button id="em-save" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow">💾 儲存寫回 Drive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= 標記大修 Modal ======================= -->
+  <div id="flag-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-amber-500 text-slate-950 flex items-center justify-between">
+        <h3 class="font-bold text-sm">🚩 標記大修（同步到電腦清倉清單）</h3>
+        <button id="fm-close" class="w-8 h-8 rounded-lg hover:bg-black/10 text-lg leading-none">×</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div id="fm-qid" class="text-xs font-mono text-slate-500">—</div>
+        <div>
+          <div class="text-xs font-bold text-slate-700 mb-2">快選錯因標籤（可多選）</div>
+          <div id="fm-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">備註（可直接用手機鍵盤語音輸入）</label>
+          <textarea id="fm-note" rows="3" placeholder="例：(b) part 判別式負號掉轉，成段詳解要重寫…"
+            class="w-full border border-slate-300 rounded-xl p-2.5 text-sm focus:border-amber-500 focus:outline-none"></textarea>
+        </div>
+        <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+          <input id="fm-auto-next" type="checkbox" checked class="accent-amber-600"> 標記後自動跳下一題
+        </label>
+      </div>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 pb-safe flex gap-2">
+        <button id="fm-cancel" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700">取消</button>
+        <button id="fm-save" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">送入待修清單</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= 貼上 AI JSON Modal ======================= -->
+  <div id="paste-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-4 py-3 bg-emerald-700 text-white flex items-center justify-between">
+        <h3 class="font-bold text-sm">📥 貼上 AI 回傳的單題 JSON</h3>
+        <button id="pm-close" class="w-8 h-8 rounded-lg hover:bg-white/20 text-lg">×</button>
+      </div>
+      <div class="p-4 space-y-2.5 flex-1 overflow-y-auto">
+        <p class="text-xs text-slate-600">可直接貼入 Gemini / AI 回傳的 JSON（就算連埋 <code>```json</code> 外框都會自動清理）。套用後請喺右欄預覽確認無誤再按「儲存並結案」。</p>
+        <textarea id="pm-input" rows="12" placeholder='{"id": "...", "content_en": "...", ...}' class="w-full border border-slate-300 rounded-xl p-3 mono focus:border-emerald-500 focus:outline-none"></textarea>
+        <div id="pm-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"></div>
+      </div>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="pm-cancel" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold">取消</button>
+        <button id="pm-apply" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">驗證並套用至編輯器</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= 版本衝突 Modal ======================= -->
+  <div id="conflict-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-rose-600 text-white font-bold text-sm">⚠️ 偵測到版本衝突（防止互覆蓋）</div>
+      <div class="p-4 space-y-3 text-xs">
+        <p class="text-slate-700 leading-relaxed">這題在你打開之後，似乎已被另一部裝置改寫過。請選擇保留哪一版：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-2.5 bg-slate-50 border rounded-lg">
+            <div class="font-bold text-slate-600 mb-1">你這版（本機）</div>
+            <div id="cf-local" class="font-mono text-[11px] break-all max-h-28 overflow-y-auto"></div>
+          </div>
+          <div class="p-2.5 bg-sky-50 border border-sky-200 rounded-lg">
+            <div class="font-bold text-sky-700 mb-1">雲端最新版</div>
+            <div id="cf-server" class="font-mono text-[11px] break-all max-h-28 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-slate-50 border-t flex justify-end gap-2">
+        <button id="cf-keep-server" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white font-bold text-xs">採用雲端版</button>
+        <button id="cf-force-local" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">強制寫入我這版</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= 圖片放大 Lightbox ======================= -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" role="dialog">
+    <button id="lb-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white text-2xl leading-none">×</button>
+    <img id="lb-img" src="" alt="配圖放大預覽" class="max-w-full max-h-[90vh] bg-white rounded-lg p-2 object-contain">
+  </div>
+
+  <!-- ======================= Toast 提示條 ======================= -->
+  <div id="toast-container" class="fixed top-14 right-3 z-50 space-y-2 pointer-events-none max-w-[90vw]"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ==================== 常量與狀態 ====================
+    const STORE = {
+      CREDS: 'ned_qa_creds_v1',
+      PREFS: 'ned_qa_prefs_v1',
+      QUEUE: 'ned_qa_queue_v1',
+      LAST_FILE: 'ned_qa_last_file_v1'
+    };
+
+    const ERROR_TAGS = [
+      '計錯數', '步驟大錯', 'AI自語/草稿', 'LaTeX亂碼',
+      '中英不一致', '題意不清', '配圖問題', '分類錯/錯課',
+      '難度錯', '選項錯誤', '其他'
+    ];
+
+    const DEFAULT_PREFS = {
+      lang: 'bi',            // 'bi' | 'zh' | 'en'
+      expandSol: false,
+      autoNext: true,
+      syncLegacy: true
+    };
+
+    const state = {
+      creds: loadJson(STORE.CREDS, null),
+      prefs: Object.assign({}, DEFAULT_PREFS, loadJson(STORE.PREFS, {})),
+      queue: loadJson(STORE.QUEUE, []),
+      lastFileInfo: loadJson(STORE.LAST_FILE, null),
+
+      rootFolderName: '',
+      sheetName: '',
+      activeTab: 'files',
+      gradeFilter: '',
+      fileSearch: '',
+      files: [],
+      totalFlagged: 0,
+
+      // 目前打開的題庫檔案（核對分頁）
+      currentFile: null,      // { id, name, gradeFolder, assetBaseFolderId, meta }
+      questions: [],
+      revs: {},
+      checkedSet: new Set(),
+      openFlagMap: new Map(), // questionId -> { tags, note, flaggedAt }
+      filteredIndices: [],
+      viewPos: 0,             // index into filteredIndices
+      solExpanded: false,
+      activeReviewFilter: 'all',
+
+      // 待修總表
+      flaggedItems: [],
+      activeFlagItem: null,
+      fwQuestion: null,
+      fwRev: '',
+      fwRawMode: false,
+
+      // 編輯彈窗狀態
+      activeEditTextarea: null,
+      editingTargetQ: null,
+
+      // 圖片 Base64 記憶體快取
+      assetCache: new Map(),
+      assetPending: new Map(),
+
+      // 同步鎖
+      syncing: false,
+      pendingConflict: null
+    };
+
+    // ==================== 基礎工具 ====================
+    function $(id) { return document.getElementById(id); }
+
+    function loadJson(key, fallback) {
+      try {
+        const s = localStorage.getItem(key);
+        return s ? JSON.parse(s) : fallback;
+      } catch (_) { return fallback; }
+    }
+
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toast(msg, type) {
+      const c = $('toast-container');
+      const div = document.createElement('div');
+      const colors = {
+        ok: 'bg-emerald-600 text-white',
+        warn: 'bg-amber-500 text-slate-950',
+        err: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      div.className = 'px-3.5 py-2 rounded-xl shadow-lg text-xs font-bold pointer-events-auto transition-opacity ' + (colors[type] || colors.info);
+      div.textContent = msg;
+      c.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 250);
+      }, 2600);
+    }
+
+    function formatBytes(b) {
+      if (!b) return '';
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(0) + ' KB';
+      return (b / 1048576).toFixed(1) + ' MB';
+    }
+
+    // ==================== API 通訊（text/plain 避免 GAS CORS Preflight） ====================
+    async function callApi(action, payload) {
+      if (!state.creds || !state.creds.url || !state.creds.key) {
+        throw new Error('尚未設定連線資料');
+      }
+      const res = await fetch(state.creds.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify(Object.assign({ action: action, key: state.creds.key }, payload || {}))
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || data.ok === false) {
+        const err = new Error((data && data.error) || '後端回傳錯誤');
+        err.code = data && data.code;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    // ==================== 安全渲染 HTML + KaTeX + 惰性配圖 ====================
+    function renderMathHtml(targetEl, rawText, figList, fileCtx, usedFigsOut) {
+      const text = String(rawText == null ? '' : rawText);
+      if (!text.trim()) {
+        targetEl.innerHTML = '<span class="text-slate-400 italic text-xs">（空白）</span>';
+        return;
+      }
+
+      // 1. 先抽離數學式與 {{fig_ref:...}} 防止 HTML escaping 整爛 < / > / &
+      const mathTokens = [];
+      const figTokens = [];
+      let work = text.replace(/\{\{fig_ref:([^}]+)\}\}/g, function (_, fid) {
+        const idx = figTokens.length;
+        figTokens.push(fid.trim());
+        return '@@NEDFIG_' + idx + '@@';
+      });
+
+      // Display $$...$$, \[...\], \(...\), inline $...$ (略過 \$)
+      work = work.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)(?<!\\)\$/g, function (m) {
+        const idx = mathTokens.length;
+        mathTokens.push(m);
+        return '@@NEDMATH_' + idx + '@@';
+      });
+
+      // 2. 轉義所有 HTML，再恢復白名單安全標籤（<br>, <b>, <strong>, <i>, <em>, <u>, <sup>, <sub>）
+      work = work
+        .replace(/&nbsp;/gi, '@@NEDNBSP@@')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/@@NEDNBSP@@/g, '&nbsp;');
+
+      work = work
+        .replace(/&lt;(\/?)(b|strong|i|em|u|sup|sub)&gt;/gi, '<$1$2>')
+        .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/\r?\n/g, '<br>');
+
+      // 3. 還原數學式（對 < > & 做 HTML 實體轉義，瀏覽器 textContent 還原畀 KaTeX 讀）
+      work = work.replace(/@@NEDMATH_(\d+)@@/g, function (_, i) {
+        return mathTokens[Number(i)]
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      });
+
+      // 4. 還原 {{fig_ref:...}} 為圖表佔位框
+      const figMap = {};
+      (figList || []).forEach(fg => { if (fg && fg.figId) figMap[String(fg.figId).trim()] = fg; });
+
+      work = work.replace(/@@NEDFIG_(\d+)@@/g, function (_, i) {
+        const fid = figTokens[Number(i)];
+        const fg = figMap[fid];
+        if (!fg) {
+          return '<span class="inline-block text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-300 px-2 py-0.5 rounded my-1">⚠️ 找不到配圖定義：' + escHtml(fid) + '</span>';
+        }
+        if (usedFigsOut) usedFigsOut.add(fid);
+        return buildFigureSlotHtml(fg, fileCtx);
+      });
+
+      targetEl.innerHTML = work;
+
+      // 5. KaTeX 渲染
+      if (window.renderMathInElement) {
+        try {
+          window.renderMathInElement(targetEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch (_) {}
+      }
+
+      // 6. 啟動惰性載入配圖
+      triggerLazyImages(targetEl);
+    }
+
+    function buildFigureSlotHtml(fg, fileCtx) {
+      const path = String(fg.assetPath || '');
+      const baseId = (fileCtx && fileCtx.assetBaseFolderId) || '';
+      const grade = (fileCtx && fileCtx.gradeFolder) || '';
+      const label = fg.originalLabel || fg.figId || 'Figure';
+      const cacheKey = baseId + '::' + path;
+      const cached = state.assetCache.get(cacheKey);
+
+      if (cached) {
+        return '<div class="fig-card"><img src="' + cached + '" alt="' + escHtml(label) + '" data-zoom="1">'
+          + '<div class="text-[10px] text-slate-500 text-center mt-1">' + escHtml(label) + '</div></div>';
+      }
+      return '<div class="fig-card js-fig-slot" data-base="' + escHtml(baseId) + '" data-grade="' + escHtml(grade) + '" data-path="' + escHtml(path) + '" data-label="' + escHtml(label) + '">'
+        + '<div class="text-xs text-slate-500 px-4 py-6 text-center">🖼️ 載入配圖中…<div class="text-[10px] font-mono text-slate-400 mt-1">' + escHtml(path) + '</div></div></div>';
+    }
+
+    function triggerLazyImages(container) {
+      container.querySelectorAll('.js-fig-slot').forEach(slot => {
+        const base = slot.getAttribute('data-base');
+        const grade = slot.getAttribute('data-grade');
+        const path = slot.getAttribute('data-path');
+        const label = slot.getAttribute('data-label');
+        if (!path) {
+          slot.innerHTML = '<div class="text-[11px] text-rose-600 p-2">⚠️ 缺少 assetPath</div>';
+          return;
+        }
+        fetchAssetCached(base, grade, path).then(dataUrl => {
+          if (!slot.isConnected) return;
+          slot.innerHTML = '<img src="' + dataUrl + '" alt="' + escHtml(label) + '" data-zoom="1">'
+            + '<div class="text-[10px] text-slate-500 text-center mt-1">' + escHtml(label) + '</div>';
+          slot.classList.remove('js-fig-slot');
+        }).catch(err => {
+          if (!slot.isConnected) return;
+          slot.innerHTML = '<div class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded p-2 text-center">'
+            + '⚠️ ' + escHtml(err.message || '無法載入圖片')
+            + '<div class="text-[10px] font-mono text-amber-700 mt-0.5 break-all">' + escHtml(path) + '</div></div>';
+          slot.classList.remove('js-fig-slot');
+        });
+      });
+    }
+
+    function fetchAssetCached(assetBaseFolderId, gradeFolder, assetPath) {
+      const key = assetBaseFolderId + '::' + assetPath;
+      if (state.assetCache.has(key)) return Promise.resolve(state.assetCache.get(key));
+      if (state.assetPending.has(key)) return state.assetPending.get(key);
+      const p = callApi('getAsset', {
+        assetBaseFolderId: assetBaseFolderId,
+        gradeFolder: gradeFolder,
+        assetPath: assetPath
+      }).then(res => {
+        state.assetCache.set(key, res.dataUrl);
+        state.assetPending.delete(key);
+        return res.dataUrl;
+      }).catch(err => {
+        state.assetPending.delete(key);
+        throw err;
+      });
+      state.assetPending.set(key, p);
+      return p;
+    }
+
+    function prefetchQuestionAssets(q, fileCtx) {
+      if (!q || !Array.isArray(q.figures) || !fileCtx) return;
+      q.figures.forEach(fg => {
+        if (fg && fg.assetPath) {
+          fetchAssetCached(fileCtx.assetBaseFolderId, fileCtx.gradeFolder, fg.assetPath).catch(() => {});
+        }
+      });
+    }
+
+    // ==================== 題目自動健康診斷 ====================
+    function detectIssues(q) {
+      const issues = [];
+      const aLegacy = String(q.answer || '');
+      const aEn = String(q.answer_en || '');
+      const aZh = String(q.answer_zh || '');
+      const cEn = String(q.content_en || q.content || '');
+      const cZh = String(q.content_zh || '');
+      const sa = String(q.shortAnswer || '').trim();
+
+      if (/\b(Wait,|Looking closely|No, looking|Look at the arrow)\b/i.test(aLegacy + ' ' + aEn + ' ' + aZh)) {
+        issues.push('疑含 AI 草稿自語');
+      }
+      if (aLegacy && aEn && Math.abs(aLegacy.length - aEn.length) > Math.max(40, aEn.length * 0.25)) {
+        issues.push('舊欄位 answer 與 answer_en 不一致');
+      }
+      if (String(q.questionType || '').toUpperCase() === 'MC' && !/(?:^|<br\s*\/?>|\s|text\{)A\./.test(cEn)) {
+        issues.push('標記 MC 但疑缺選項 A.');
+      }
+      if (/figure is not provided|未提供圖形/i.test(aEn + ' ' + aZh)) {
+        issues.push('詳解稱缺圖');
+      }
+      const refs = (cEn + ' ' + cZh).match(/\{\{fig_ref:([^}]+)\}\}/g) || [];
+      const figIds = new Set((q.figures || []).map(f => String(f.figId || '').trim()));
+      refs.forEach(r => {
+        const fid = r.replace(/^\{\{fig_ref:|\}\}$/g, '').trim();
+        if (!figIds.has(fid)) issues.push('缺少圖檔定義 ' + fid);
+      });
+      if (!sa) issues.push('缺少 shortAnswer');
+      if (sa && /\*\*|\\n/.test(sa)) issues.push('shortAnswer 含 ** 或 \\n');
+
+      return Array.from(new Set(issues));
+    }
+
+    // ==================== 離線佇列與同步 ====================
+    function enqueue(item) {
+      item.qid_local = Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      item.createdAt = new Date().toISOString();
+      state.queue.push(item);
+      saveJson(STORE.QUEUE, state.queue);
+      updateSyncUI();
+      if (navigator.onLine) drainQueue();
+    }
+
+    function updateSyncUI() {
+      const dot = $('sync-dot');
+      const label = $('sync-label');
+      const qCount = state.queue.length;
+      if (state.syncing) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        label.textContent = '同步中…';
+      } else if (qCount > 0) {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        label.textContent = qCount + ' 待傳';
+      } else if (!navigator.onLine) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        label.textContent = '離線';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = '已同步';
+      }
+
+      // 更新待修 badge
+      const badge = $('hdr-flag-badge');
+      if (state.totalFlagged > 0) {
+        badge.textContent = state.totalFlagged;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // 更新設定頁佇列
+      const qc = $('set-queue-count');
+      if (qc) qc.textContent = qCount + ' 筆';
+      const ql = $('set-queue-list');
+      if (ql) {
+        ql.innerHTML = state.queue.length === 0
+          ? '<div class="text-slate-400">目前沒有待同步項目。</div>'
+          : state.queue.map(it => '<div>• [' + escHtml(it.action) + '] ' + escHtml(it.payload.fileName || it.payload.questionId || it.payload.fileId || '') + '</div>').join('');
+      }
+    }
+
+    async function drainQueue() {
+      if (state.syncing || state.queue.length === 0 || !navigator.onLine) return;
+      state.syncing = true;
+      updateSyncUI();
+
+      while (state.queue.length > 0) {
+        const item = state.queue[0];
+        try {
+          const res = await callApi(item.action, item.payload);
+          if (res.totalFlagged !== undefined) state.totalFlagged = res.totalFlagged;
+          if (item.action === 'updateQuestion' && res.rev && state.currentFile && state.currentFile.id === item.payload.fileId) {
+            state.revs[item.payload.questionId] = res.rev;
+          }
+          state.queue.shift();
+          saveJson(STORE.QUEUE, state.queue);
+        } catch (err) {
+          if (err.code === 'CONFLICT') {
+            state.syncing = false;
+            updateSyncUI();
+            openConflictModal(item, err.data);
+            return;
+          }
+          if (err.code === 'UNAUTHORIZED' || err.code === 'CONFIG_MISSING') {
+            toast(err.message, 'err');
+            state.syncing = false;
+            updateSyncUI();
+            return;
+          }
+          // 網絡錯誤：停止並保留佇列
+          toast('網絡不穩，已暫存於本機 (' + state.queue.length + ' 筆待傳)', 'warn');
+          break;
+        }
+      }
+
+      state.syncing = false;
+      updateSyncUI();
+      if (state.queue.length === 0) toast('全部更改已同步至 Google Drive ✓', 'ok');
+    }
+
+    function openConflictModal(queueItem, serverData) {
+      state.pendingConflict = { queueItem: queueItem, serverData: serverData };
+      const localP = queueItem.payload.patch || {};
+      const srvQ = (serverData && serverData.serverQuestion) || {};
+      $('cf-local').textContent = JSON.stringify({ shortAnswer: localP.shortAnswer, content_en: (localP.content_en || '').slice(0, 140), answer_en: (localP.answer_en || '').slice(0, 140) }, null, 2);
+      $('cf-server').textContent = JSON.stringify({ shortAnswer: srvQ.shortAnswer, content_en: (srvQ.content_en || '').slice(0, 140), answer_en: (srvQ.answer_en || '').slice(0, 140) }, null, 2);
+      $('conflict-modal').classList.remove('hidden');
+    }
+
+    // ==================== Tab 切換 ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      $('tab-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tab;
+        btn.className = 'nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1 '
+          + (active ? 'bg-white text-slate-900' : 'text-slate-300 hover:bg-slate-800');
+      });
+
+      $('review-bottom-bar').classList.toggle('hidden', !(tab === 'review' && state.currentFile));
+
+      if (tab === 'flagged') loadFlaggedQueue();
+      if (tab === 'settings') renderSettings();
+      if (tab === 'files' && state.files.length === 0) loadFiles(false);
+    }
+
+    // ==================== 題庫列表 ====================
+    async function loadFiles(forceRefresh) {
+      $('files-list').innerHTML = '<div class="text-center py-10 text-slate-500 text-sm">正在掃描 Google Drive 題庫資料夾…</div>';
+      $('files-empty').classList.add('hidden');
+      try {
+        const res = await callApi('listFiles', { refresh: Boolean(forceRefresh) });
+        state.files = res.files || [];
+        state.rootFolderName = res.rootFolderName || '';
+        state.totalFlagged = res.totalFlagged || 0;
+        $('hdr-folder').textContent = state.rootFolderName || '已連線';
+        renderGradeChips();
+        renderFilesList();
+        renderResumeCard();
+        updateSyncUI();
+      } catch (err) {
+        $('files-list').innerHTML = '<div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-xs">讀取失敗：' + escHtml(err.message) + '</div>';
+      }
+    }
+
+    function renderResumeCard() {
+      const card = $('resume-card');
+      const info = state.lastFileInfo;
+      if (!info || !info.id) { card.classList.add('hidden'); return; }
+      const match = state.files.find(f => f.id === info.id);
+      if (!match && state.files.length > 0) { card.classList.add('hidden'); return; }
+      card.classList.remove('hidden');
+      $('resume-title').textContent = (match && match.name) || info.name;
+      const idx = (match && match.lastIndex) || info.lastIndex || 1;
+      const tot = (match && match.totalQuestions) || info.totalQuestions || '?';
+      $('resume-sub').textContent = '上次對到第 ' + idx + ' / ' + tot + ' 題 · ' + ((match && match.gradeFolder) || info.gradeFolder || '');
+    }
+
+    function renderGradeChips() {
+      const grades = Array.from(new Set(state.files.map(f => f.gradeFolder || '未分類'))).sort();
+      const wrap = $('grade-chips');
+      const mk = (val, label) => {
+        const active = state.gradeFilter === val;
+        return '<button data-grade="' + escHtml(val) + '" class="grade-chip px-3 py-1 rounded-full text-xs font-bold shrink-0 border '
+          + (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300') + '">' + escHtml(label) + '</button>';
+      };
+      wrap.innerHTML = mk('', '全部 (' + state.files.length + ')') + grades.map(g => {
+        const cnt = state.files.filter(f => f.gradeFolder === g).length;
+        return mk(g, g + ' (' + cnt + ')');
+      }).join('');
+      wrap.querySelectorAll('.grade-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gradeFilter = btn.getAttribute('data-grade');
+          renderGradeChips();
+          renderFilesList();
+        });
+      });
+    }
+
+    function renderFilesList() {
+      const q = state.fileSearch.trim().toLowerCase();
+      const list = state.files.filter(f => {
+        if (state.gradeFilter && f.gradeFolder !== state.gradeFilter) return false;
+        if (q && !(f.name + ' ' + f.relPath + ' ' + f.gradeFolder).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (list.length === 0) {
+        $('files-list').innerHTML = '';
+        $('files-empty').classList.remove('hidden');
+        return;
+      }
+      $('files-empty').classList.add('hidden');
+
+      $('files-list').innerHTML = list.map(f => {
+        const tot = f.totalQuestions || 0;
+        const ok = f.checkedCount || 0;
+        const pct = tot > 0 ? Math.min(100, Math.round((ok / tot) * 100)) : 0;
+        const flagBadge = f.flaggedCount > 0
+          ? '<span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">🚩 ' + f.flaggedCount + '</span>'
+          : '';
+        return '<div class="file-row bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl p-3.5 shadow-sm cursor-pointer transition" data-fid="' + escHtml(f.id) + '">'
+          + '<div class="flex items-start justify-between gap-2">'
+          + '  <div class="min-w-0">'
+          + '    <div class="flex items-center gap-1.5 mb-1">'
+          + '      <span class="text-[10px] font-bold bg-slate-800 text-white px-2 py-0.5 rounded">' + escHtml(f.gradeFolder) + '</span>'
+          + flagBadge
+          + '    </div>'
+          + '    <div class="font-bold text-sm text-slate-900 break-all">' + escHtml(f.name.replace(/\.json$/i, '')) + '</div>'
+          + '    <div class="text-[11px] text-slate-500 mt-0.5">' + (tot ? ('已確認 ' + ok + '/' + tot + ' · 續第 ' + (f.lastIndex || 1) + ' 題') : '尚未開始核對') + ' · ' + formatBytes(f.size) + '</div>'
+          + '  </div>'
+          + '  <span class="text-xs font-bold text-indigo-600 shrink-0 pt-1">進入 ›</span>'
+          + '</div>'
+          + (tot > 0 ? '<div class="mt-2.5 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:' + pct + '%"></div></div>' : '')
+          + '</div>';
+      }).join('');
+
+      $('files-list').querySelectorAll('.file-row').forEach(el => {
+        el.addEventListener('click', () => {
+          const fid = el.getAttribute('data-fid');
+          const f = state.files.find(x => x.id === fid);
+          if (f) openFileForReview(f, null);
+        });
+      });
+    }
+
+    // ==================== 打開檔案進入核對 ====================
+    async function openFileForReview(fileMeta, jumpToQuestionId) {
+      switchTab('review');
+      $('rev-no-file').classList.remove('hidden');
+      $('rev-no-file').textContent = '載入「' + fileMeta.name + '」中…';
+      $('rev-card').classList.add('hidden');
+      $('review-bottom-bar').classList.add('hidden');
+
+      try {
+        const res = await callApi('getFile', {
+          fileId: fileMeta.id,
+          assetBaseFolderId: fileMeta.assetBaseFolderId || '',
+          gradeFolder: fileMeta.gradeFolder || ''
+        });
+        state.currentFile = res.file;
+        state.questions = res.questions || [];
+        state.revs = res.revs || {};
+        state.checkedSet = new Set((res.progress && res.progress.checkedIds) || []);
+        state.openFlagMap = new Map();
+        (res.openFlags || []).forEach(fl => state.openFlagMap.set(fl.questionId, fl));
+        state.activeReviewFilter = 'all';
+        $('rev-filter').value = 'all';
+        state.solExpanded = Boolean(state.prefs.expandSol);
+
+        // 重算 filteredIndices
+        rebuildFilteredIndices();
+
+        let targetIdx = Math.max(0, Math.min(state.questions.length - 1, ((res.progress && res.progress.lastIndex) || 1) - 1));
+        if (jumpToQuestionId) {
+          const found = state.questions.findIndex(q => String(q.id) === String(jumpToQuestionId));
+          if (found >= 0) targetIdx = found;
+        }
+        const fpos = state.filteredIndices.indexOf(targetIdx);
+        state.viewPos = fpos >= 0 ? fpos : 0;
+
+        // 記憶最後檔案
+        state.lastFileInfo = {
+          id: state.currentFile.id,
+          name: state.currentFile.name,
+          gradeFolder: state.currentFile.gradeFolder,
+          assetBaseFolderId: state.currentFile.assetBaseFolderId,
+          lastIndex: targetIdx + 1,
+          totalQuestions: state.questions.length
+        };
+        saveJson(STORE.LAST_FILE, state.lastFileInfo);
+
+        $('rev-no-file').classList.add('hidden');
+        $('rev-card').classList.remove('hidden');
+        $('review-bottom-bar').classList.remove('hidden');
+        renderCurrentQuestion();
+      } catch (err) {
+        $('rev-no-file').textContent = '載入失敗：' + err.message;
+        toast('載入題庫失敗：' + err.message, 'err');
+      }
+    }
+
+    function rebuildFilteredIndices() {
+      const f = state.activeReviewFilter;
+      state.filteredIndices = [];
+      for (let i = 0; i < state.questions.length; i++) {
+        const q = state.questions[i];
+        if (f === 'unchecked' && state.checkedSet.has(String(q.id))) continue;
+        if (f === 'flagged' && !state.openFlagMap.has(String(q.id))) continue;
+        if (f === 'issues' && detectIssues(q).length === 0) continue;
+        if (f === 'hasfig' && (!Array.isArray(q.figures) || q.figures.length === 0)) continue;
+        state.filteredIndices.push(i);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      if (!state.currentFile || state.questions.length === 0) return;
+      $('rev-filename').textContent = state.currentFile.name.replace(/\.json$/i, '');
+      $('btn-lang').textContent = { bi: '雙語', zh: '中文', en: '英文' }[state.prefs.lang] || '雙語';
+      $('btn-toggle-sol').textContent = state.solExpanded ? '收詳解' : '看詳解';
+
+      const totalFiltered = state.filteredIndices.length;
+      if (totalFiltered === 0) {
+        $('rev-card').classList.add('hidden');
+        $('rev-no-file').classList.remove('hidden');
+        $('rev-no-file').textContent = '此篩選條件下沒有題目。請切回「全部題目」。';
+        $('rev-total').textContent = '/ 0 題';
+        return;
+      }
+      $('rev-no-file').classList.add('hidden');
+      $('rev-card').classList.remove('hidden');
+
+      state.viewPos = Math.max(0, Math.min(totalFiltered - 1, state.viewPos));
+      const realIdx = state.filteredIndices[state.viewPos];
+      const q = state.questions[realIdx];
+      const qid = String(q.id || '');
+
+      $('rev-jump').value = realIdx + 1;
+      $('rev-jump').max = state.questions.length;
+      $('rev-total').textContent = '/ ' + state.questions.length + ' 題' + (state.activeReviewFilter !== 'all' ? '（篩出 ' + totalFiltered + '）' : '');
+
+      const pct = Math.round((state.checkedSet.size / Math.max(1, state.questions.length)) * 100);
+      $('rev-progress-bar').style.width = pct + '%';
+
+      // Header Badges
+      $('q-num-badge').textContent = 'Q' + (q.num || (realIdx + 1));
+      $('q-type-badge').textContent = q.questionType || '未標型';
+      $('q-level-badge').textContent = q.level || '未標難度';
+      $('q-id-copy').textContent = qid;
+
+      const isOk = state.checkedSet.has(qid);
+      const fl = state.openFlagMap.get(qid);
+      const sb = $('q-status-badge');
+      if (fl) {
+        sb.textContent = '🚩 待大修';
+        sb.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900';
+      } else if (isOk) {
+        sb.textContent = '✅ 已確認';
+        sb.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800';
+      } else {
+        sb.textContent = '未核對';
+        sb.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700';
+      }
+
+      // Flagged banner
+      const fb = $('q-flagged-banner');
+      if (fl) {
+        fb.classList.remove('hidden');
+        fb.innerHTML = '<b>已標記大修：</b>' + escHtml(fl.tags || '未選標籤')
+          + (fl.note ? (' ｜ ' + escHtml(fl.note)) : '')
+          + ' <span class="text-amber-700">(' + escHtml(fl.flaggedAt || '') + ')</span>';
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Auto Hygiene Warnings
+      const issues = detectIssues(q);
+      const ib = $('q-issues-bar');
+      if (issues.length > 0) {
+        ib.classList.remove('hidden');
+        ib.innerHTML = issues.map(msg => '<span class="text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-full">⚠️ ' + escHtml(msg) + '</span>').join('');
+      } else {
+        ib.classList.add('hidden');
+      }
+
+      // Render Question Content
+      const cWrap = $('q-content-wrap');
+      cWrap.innerHTML = '';
+      const usedFigs = new Set();
+      const lang = state.prefs.lang;
+
+      if (lang === 'en' || lang === 'bi') {
+        const block = document.createElement('div');
+        block.innerHTML = (lang === 'bi' ? '<div class="text-[10px] font-bold text-slate-400 mb-1">EN</div>' : '') + '<div class="math-render text-[15px] text-slate-900"></div>';
+        cWrap.appendChild(block);
+        renderMathHtml(block.lastChild, q.content_en || q.content || '', q.figures, state.currentFile, usedFigs);
+      }
+      if (lang === 'zh' || lang === 'bi') {
+        const block = document.createElement('div');
+        if (lang === 'bi') block.className = 'pt-3 border-t border-dashed border-slate-200';
+        block.innerHTML = (lang === 'bi' ? '<div class="text-[10px] font-bold text-slate-400 mb-1">中文</div>' : '') + '<div class="math-render text-[15px] text-slate-900"></div>';
+        cWrap.appendChild(block);
+        renderMathHtml(block.lastChild, q.content_zh || '', q.figures, state.currentFile, usedFigs);
+      }
+
+      // Render any figures NOT referenced via {{fig_ref:...}}
+      const extraFigs = (q.figures || []).filter(fg => fg && !usedFigs.has(String(fg.figId || '').trim()));
+      const efEl = $('q-extra-figs');
+      if (extraFigs.length > 0) {
+        efEl.classList.remove('hidden');
+        efEl.innerHTML = '<div class="text-[10px] font-bold text-slate-400 mb-1">附圖</div><div class="flex flex-wrap gap-2">'
+          + extraFigs.map(fg => buildFigureSlotHtml(fg, state.currentFile)).join('') + '</div>';
+        triggerLazyImages(efEl);
+      } else {
+        efEl.classList.add('hidden');
+        efEl.innerHTML = '';
+      }
+
+      // shortAnswer
+      renderMathHtml($('q-short-answer'), q.shortAnswer || '（未填 shortAnswer）', [], state.currentFile);
+
+      // Solution
+      const sWrap = $('q-solution-wrap');
+      sWrap.innerHTML = '';
+      sWrap.classList.toggle('hidden', !state.solExpanded);
+      $('sol-chevron').textContent = state.solExpanded ? '▴' : '▾';
+      if (state.solExpanded) {
+        if (lang === 'en' || lang === 'bi') {
+          const b = document.createElement('div');
+          b.innerHTML = (lang === 'bi' ? '<div class="text-[10px] font-bold text-slate-400 mb-1">EN 詳解</div>' : '') + '<div class="math-render text-sm text-slate-800"></div>';
+          sWrap.appendChild(b);
+          renderMathHtml(b.lastChild, q.answer_en || q.answer || '', [], state.currentFile);
+        }
+        if (lang === 'zh' || lang === 'bi') {
+          const b = document.createElement('div');
+          if (lang === 'bi') b.className = 'pt-2.5 border-t border-dashed border-slate-200';
+          b.innerHTML = (lang === 'bi' ? '<div class="text-[10px] font-bold text-slate-400 mb-1">中文詳解</div>' : '') + '<div class="math-render text-sm text-slate-800"></div>';
+          sWrap.appendChild(b);
+          renderMathHtml(b.lastChild, q.answer_zh || '', [], state.currentFile);
+        }
+      }
+
+      // Meta footer
+      const topic = (q.taxonomy && q.taxonomy.topic) || '';
+      $('q-meta-foot').innerHTML = '<span>來源：' + escHtml(q.ex || '—') + '</span><span>課題：' + escHtml(topic || '—') + '</span>';
+
+      // Prefetch next question's figures quietly
+      if (state.viewPos + 1 < state.filteredIndices.length) {
+        prefetchQuestionAssets(state.questions[state.filteredIndices[state.viewPos + 1]], state.currentFile);
+      }
+
+      // Scroll top nicely
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function moveQuestion(delta) {
+      if (state.filteredIndices.length === 0) return;
+      const next = state.viewPos + delta;
+      if (next < 0) { toast('已經係第一題', 'info'); return; }
+      if (next >= state.filteredIndices.length) { toast('已經係最後一題 🎉', 'ok'); return; }
+      state.viewPos = next;
+      state.solExpanded = Boolean(state.prefs.expandSol);
+      renderCurrentQuestion();
+      // 更新本機斷點
+      const realIdx = state.filteredIndices[state.viewPos];
+      if (state.lastFileInfo && state.currentFile && state.lastFileInfo.id === state.currentFile.id) {
+        state.lastFileInfo.lastIndex = realIdx + 1;
+        saveJson(STORE.LAST_FILE, state.lastFileInfo);
+      }
+    }
+
+    function markCurrentOk() {
+      if (!state.currentFile || state.filteredIndices.length === 0) return;
+      const realIdx = state.filteredIndices[state.viewPos];
+      const q = state.questions[realIdx];
+      const qid = String(q.id);
+      state.checkedSet.add(qid);
+
+      const nextIndex1 = Math.min(state.questions.length, realIdx + 2);
+      enqueue({
+        action: 'markProgress',
+        payload: {
+          fileId: state.currentFile.id,
+          fileName: state.currentFile.name,
+          gradeFolder: state.currentFile.gradeFolder,
+          totalQuestions: state.questions.length,
+          lastIndex: nextIndex1,
+          markOkId: qid
+        }
+      });
+
+      toast('Q' + (q.num || realIdx + 1) + ' 已確認冇錯', 'ok');
+      if (state.prefs.autoNext) {
+        if (state.activeReviewFilter === 'unchecked') {
+          rebuildFilteredIndices();
+          state.solExpanded = Boolean(state.prefs.expandSol);
+          renderCurrentQuestion();
+        } else {
+          moveQuestion(1);
+        }
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    // ==================== 輕改即存 Modal ====================
+    function openQuickEditModal() {
+      if (!state.currentFile || state.filteredIndices.length === 0) return;
+      const realIdx = state.filteredIndices[state.viewPos];
+      const q = state.questions[realIdx];
+      state.editingTargetQ = { q: q, realIdx: realIdx };
+
+      $('em-subtitle').textContent = 'Q' + (q.num || realIdx + 1) + ' · ' + q.id;
+      $('em-cen').value = q.content_en || q.content || '';
+      $('em-czh').value = q.content_zh || '';
+      $('em-aen').value = q.answer_en || q.answer || '';
+      $('em-azh').value = q.answer_zh || '';
+      $('em-short').value = q.shortAnswer || '';
+      $('em-level').value = q.level || 'Level 1';
+      $('em-type').value = q.questionType || '';
+      $('em-topic').value = (q.taxonomy && q.taxonomy.topic) || '';
+      $('em-sync-legacy').checked = Boolean(state.prefs.syncLegacy);
+      $('em-auto-next').checked = Boolean(state.prefs.autoNext);
+
+      state.activeEditTextarea = $('em-cen');
+      switchEditTab('en');
+      $('edit-modal').classList.remove('hidden');
+    }
+
+    function switchEditTab(tab) {
+      ['en', 'zh', 'meta', 'preview'].forEach(t => {
+        $('etab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.edit-tab').forEach(btn => {
+        const active = btn.getAttribute('data-etab') === tab;
+        btn.className = 'edit-tab flex-1 py-2.5 border-b-2 ' + (active ? 'border-indigo-600 text-indigo-700 bg-white' : 'border-transparent text-slate-500');
+      });
+      $('em-latex-bar').classList.toggle('hidden', tab === 'preview');
+      if (tab === 'en') state.activeEditTextarea = $('em-cen');
+      if (tab === 'zh') state.activeEditTextarea = $('em-czh');
+      if (tab === 'meta') state.activeEditTextarea = $('em-short');
+      if (tab === 'preview') {
+        renderMathHtml($('em-prev-short'), $('em-short').value, [], state.currentFile);
+        renderMathHtml($('em-prev-cen'), $('em-cen').value, state.editingTargetQ.q.figures, state.currentFile);
+        renderMathHtml($('em-prev-czh'), $('em-czh').value, state.editingTargetQ.q.figures, state.currentFile);
+        renderMathHtml($('em-prev-aen'), $('em-aen').value, [], state.currentFile);
+        renderMathHtml($('em-prev-azh'), $('em-azh').value, [], state.currentFile);
+      }
+    }
+
+    function insertAtCursor(el, snippet) {
+      if (!el) return;
+      const start = el.selectionStart || 0;
+      const end = el.selectionEnd || 0;
+      const val = el.value;
+      el.value = val.slice(0, start) + snippet + val.slice(end);
+      const pos = start + (snippet.includes('{}') ? snippet.indexOf('{}') + 1 : snippet.length);
+      el.focus();
+      el.setSelectionRange(pos, pos);
+    }
+
+    function saveQuickEdit() {
+      if (!state.editingTargetQ || !state.currentFile) return;
+      const { q, realIdx } = state.editingTargetQ;
+      const qid = String(q.id);
+      const syncLegacy = $('em-sync-legacy').checked;
+      const autoNext = $('em-auto-next').checked;
+
+      const patch = {
+        content_en: $('em-cen').value,
+        content_zh: $('em-czh').value,
+        answer_en: $('em-aen').value,
+        answer_zh: $('em-azh').value,
+        shortAnswer: $('em-short').value,
+        level: $('em-level').value,
+        questionType: $('em-type').value,
+        taxonomy: {
+          grade: (q.taxonomy && q.taxonomy.grade) || state.currentFile.gradeFolder || '',
+          topic: $('em-topic').value.trim()
+        }
+      };
+
+      // 即時更新前端題卡
+      Object.assign(q, patch);
+      if (syncLegacy) {
+        q.content = patch.content_en;
+        q.answer = patch.answer_en;
+      }
+      state.checkedSet.add(qid);
+
+      enqueue({
+        action: 'updateQuestion',
+        payload: {
+          fileId: state.currentFile.id,
+          questionId: qid,
+          patch: patch,
+          expectedRev: state.revs[qid] || '',
+          syncLegacy: syncLegacy,
+          source: window.innerWidth >= 1024 ? 'desktop-review' : 'mobile-quick',
+          resolveFlag: false,
+          editNote: '輕改即存'
+        }
+      });
+
+      $('edit-modal').classList.add('hidden');
+      toast('已排隊寫回 Drive 原檔', 'info');
+      if (autoNext) moveQuestion(1);
+      else renderCurrentQuestion();
+    }
+
+    // ==================== 標記大修 Modal ====================
+    function openFlagModal() {
+      if (!state.currentFile || state.filteredIndices.length === 0) return;
+      const realIdx = state.filteredIndices[state.viewPos];
+      const q = state.questions[realIdx];
+      const existing = state.openFlagMap.get(String(q.id));
+      const selected = new Set(existing && existing.tags ? existing.tags.split('、').filter(Boolean) : []);
+
+      $('fm-qid').textContent = 'Q' + (q.num || realIdx + 1) + ' · ' + q.id;
+      $('fm-note').value = (existing && existing.note) || '';
+      $('fm-auto-next').checked = Boolean(state.prefs.autoNext);
+
+      const wrap = $('fm-tags');
+      wrap.innerHTML = ERROR_TAGS.map(tag => {
+        const active = selected.has(tag);
+        return '<button type="button" class="fm-chip px-3 py-1.5 rounded-full text-xs font-bold border transition '
+          + (active ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-slate-100 text-slate-700 border-slate-300')
+          + '" data-tag="' + escHtml(tag) + '">' + escHtml(tag) + '</button>';
+      }).join('');
+      wrap.querySelectorAll('.fm-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('bg-amber-500');
+          btn.classList.toggle('text-slate-950');
+          btn.classList.toggle('border-amber-600');
+          btn.classList.toggle('bg-slate-100');
+          btn.classList.toggle('text-slate-700');
+          btn.classList.toggle('border-slate-300');
+        });
+      });
+
+      $('flag-modal').classList.remove('hidden');
+    }
+
+    function saveFlag() {
+      if (!state.currentFile || state.filteredIndices.length === 0) return;
+      const realIdx = state.filteredIndices[state.viewPos];
+      const q = state.questions[realIdx];
+      const qid = String(q.id);
+      const tags = Array.from(document.querySelectorAll('#fm-tags .fm-chip.bg-amber-500')).map(b => b.getAttribute('data-tag'));
+      const note = $('fm-note').value.trim();
+
+      if (tags.length === 0 && !note) {
+        toast('請最少揀一個標籤或輸入備註', 'warn');
+        return;
+      }
+
+      const wasFlagged = state.openFlagMap.has(qid);
+      state.openFlagMap.set(qid, { questionId: qid, tags: tags.join('、'), note: note, flaggedAt: '剛剛' });
+      if (!wasFlagged) state.totalFlagged++;
+
+      enqueue({
+        action: 'flagQuestion',
+        payload: {
+          fileId: state.currentFile.id,
+          fileName: state.currentFile.name,
+          gradeFolder: state.currentFile.gradeFolder,
+          questionId: qid,
+          num: String(q.num || realIdx + 1),
+          tags: tags,
+          note: note,
+          snippet: (q.content_en || q.content_zh || q.content || '').slice(0, 180),
+          lastIndex: realIdx + 1
+        }
+      });
+
+      $('flag-modal').classList.add('hidden');
+      updateSyncUI();
+      toast('已送入電腦「待大修」清單 🚩', 'warn');
+      if ($('fm-auto-next').checked) moveQuestion(1);
+      else renderCurrentQuestion();
+    }
+
+    // ==================== 電腦端「待大修」清倉 ====================
+    async function loadFlaggedQueue() {
+      $('flag-list-col').innerHTML = '<div class="text-xs text-slate-500 py-6 text-center">載入待修清單中…</div>';
+      try {
+        const inc = $('flag-show-resolved').checked;
+        const res = await callApi('getFlaggedQueue', { includeResolved: inc });
+        state.flaggedItems = res.items || [];
+        state.totalFlagged = res.totalOpen || 0;
+        updateSyncUI();
+        renderFlagFilters();
+        renderFlagList();
+      } catch (err) {
+        $('flag-list-col').innerHTML = '<div class="bg-rose-50 text-rose-700 text-xs p-3 rounded-xl border border-rose-200">讀取失敗：' + escHtml(err.message) + '</div>';
+      }
+    }
+
+    function renderFlagFilters() {
+      const grades = Array.from(new Set(state.flaggedItems.map(x => x.gradeFolder).filter(Boolean))).sort();
+      const gSel = $('flag-filter-grade');
+      const curG = gSel.value;
+      gSel.innerHTML = '<option value="">全部年級</option>' + grades.map(g => '<option value="' + escHtml(g) + '">' + escHtml(g) + '</option>').join('');
+      gSel.value = curG;
+
+      const tSel = $('flag-filter-tag');
+      const curT = tSel.value;
+      tSel.innerHTML = '<option value="">全部標籤</option>' + ERROR_TAGS.map(t => '<option value="' + escHtml(t) + '">' + escHtml(t) + '</option>').join('');
+      tSel.value = curT;
+    }
+
+    function renderFlagList() {
+      const gf = $('flag-filter-grade').value;
+      const tf = $('flag-filter-tag').value;
+      const filtered = state.flaggedItems.filter(it => {
+        if (gf && it.gradeFolder !== gf) return false;
+        if (tf && !(it.tags || '').includes(tf)) return false;
+        return true;
+      });
+      $('flag-total-pill').textContent = state.totalFlagged + ' 題待清';
+
+      if (filtered.length === 0) {
+        $('flag-list-col').innerHTML = '<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-xs text-slate-400">目前沒有符合條件的待大修題目 🎉</div>';
+        return;
+      }
+
+      $('flag-list-col').innerHTML = filtered.map((it, idx) => {
+        const active = state.activeFlagItem && state.activeFlagItem.fileId === it.fileId && state.activeFlagItem.questionId === it.questionId;
+        const resolved = it.status === '已解決';
+        return '<div class="flag-item-card p-3 rounded-xl border cursor-pointer transition '
+          + (active ? 'bg-amber-50 border-amber-500 shadow-sm' : 'bg-white border-slate-200 hover:border-amber-300')
+          + '" data-idx="' + idx + '">'
+          + '<div class="flex items-center justify-between gap-1 mb-1">'
+          + '  <span class="text-[10px] font-bold ' + (resolved ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200 text-amber-950') + ' px-1.5 py-0.5 rounded">' + escHtml(it.status) + '</span>'
+          + '  <span class="text-[10px] text-slate-400">' + escHtml(it.flaggedAt) + '</span>'
+          + '</div>'
+          + '<div class="text-xs font-bold text-slate-900 truncate">' + escHtml(it.gradeFolder) + ' · ' + escHtml((it.fileName || '').replace(/\.json$/i, '')) + ' (Q' + escHtml(it.num || '?') + ')</div>'
+          + '<div class="text-[11px] font-mono text-slate-500 truncate">' + escHtml(it.questionId) + '</div>'
+          + (it.tags ? '<div class="text-[11px] text-amber-800 font-semibold mt-1">' + escHtml(it.tags) + '</div>' : '')
+          + (it.note ? '<div class="text-xs text-slate-700 mt-0.5 line-clamp-2">' + escHtml(it.note) + '</div>' : '')
+          + '</div>';
+      }).join('');
+
+      $('flag-list-col').querySelectorAll('.flag-item-card').forEach((el, i) => {
+        el.addEventListener('click', () => openFlagWorkspace(filtered[i]));
+      });
+    }
+
+    async function openFlagWorkspace(item) {
+      state.activeFlagItem = item;
+      state.fwRawMode = false;
+      renderFlagList();
+      if (window.innerWidth < 1024) {
+        $('flag-list-col').classList.add('hidden');
+      }
+      $('flag-ws-empty').classList.add('hidden');
+      $('flag-ws-body').classList.remove('hidden');
+      $('fw-loading').classList.remove('hidden');
+      $('fw-editor-area').classList.add('hidden');
+      $('fw-grade').textContent = item.gradeFolder || '';
+      $('fw-file').textContent = (item.fileName || '').replace(/\.json$/i, '');
+      $('fw-qid').textContent = item.questionId;
+      $('fw-time').textContent = item.flaggedAt || '';
+      $('fw-tags').textContent = item.tags || '未選標籤';
+      $('fw-note').textContent = item.note || '（無文字備註）';
+      $('fw-sync-legacy').checked = Boolean(state.prefs.syncLegacy);
+
+      try {
+        const res = await callApi('getFile', { fileId: item.fileId, gradeFolder: item.gradeFolder });
+        const q = (res.questions || []).find(x => String(x.id) === String(item.questionId));
+        if (!q) throw new Error('在原 JSON 中找不到此題目 ID：' + item.questionId);
+        state.fwQuestion = q;
+        state.fwRev = (res.revs && res.revs[item.questionId]) || '';
+        state.fwFileCtx = res.file;
+        populateFlagWorkspace(q);
+        $('fw-loading').classList.add('hidden');
+        $('fw-editor-area').classList.remove('hidden');
+        setFlagEditMode(false);
+      } catch (err) {
+        $('fw-loading').innerHTML = '<span class="text-rose-600">載入失敗：' + escHtml(err.message) + '</span>';
+      }
+    }
+
+    function populateFlagWorkspace(q) {
+      $('fw-type').value = q.questionType || '';
+      $('fw-level').value = q.level || 'Level 1';
+      $('fw-topic').value = (q.taxonomy && q.taxonomy.topic) || '';
+      $('fw-short').value = q.shortAnswer || '';
+      $('fw-cen').value = q.content_en || q.content || '';
+      $('fw-czh').value = q.content_zh || '';
+      $('fw-aen').value = q.answer_en || q.answer || '';
+      $('fw-azh').value = q.answer_zh || '';
+      $('fw-raw-json').value = JSON.stringify(q, null, 2);
+      $('fw-fig-count').textContent = ((q.figures && q.figures.length) || 0) + ' 圖';
+      renderFlagPreview();
+    }
+
+    function renderFlagPreview() {
+      const figs = (state.fwQuestion && state.fwQuestion.figures) || [];
+      renderMathHtml($('fw-prev-cen'), $('fw-cen').value, figs, state.fwFileCtx);
+      renderMathHtml($('fw-prev-czh'), $('fw-czh').value, figs, state.fwFileCtx);
+      renderMathHtml($('fw-prev-short'), $('fw-short').value, [], state.fwFileCtx);
+      renderMathHtml($('fw-prev-aen'), $('fw-aen').value, [], state.fwFileCtx);
+      renderMathHtml($('fw-prev-azh'), $('fw-azh').value, [], state.fwFileCtx);
+    }
+
+    function setFlagEditMode(rawMode) {
+      state.fwRawMode = rawMode;
+      $('fw-structured').classList.toggle('hidden', rawMode);
+      $('fw-raw-wrap').classList.toggle('hidden', !rawMode);
+      $('fw-btn-mode').textContent = rawMode ? '切換結構化編輯' : '切換 Raw JSON';
+      if (rawMode && state.fwQuestion) {
+        const merged = collectFlagPatchObject();
+        $('fw-raw-json').value = JSON.stringify(merged, null, 2);
+      }
+    }
+
+    function collectFlagPatchObject() {
+      const base = JSON.parse(JSON.stringify(state.fwQuestion || {}));
+      base.questionType = $('fw-type').value;
+      base.level = $('fw-level').value;
+      base.shortAnswer = $('fw-short').value;
+      base.content_en = $('fw-cen').value;
+      base.content_zh = $('fw-czh').value;
+      base.answer_en = $('fw-aen').value;
+      base.answer_zh = $('fw-azh').value;
+      base.taxonomy = Object.assign({}, base.taxonomy || {}, { topic: $('fw-topic').value.trim() });
+      return base;
+    }
+
+    async function saveFlagWorkspace() {
+      if (!state.activeFlagItem || !state.fwQuestion) return;
+      if (state.fwRawMode) applyRawJsonToStructured();
+
+      const item = state.activeFlagItem;
+      const syncLegacy = $('fw-sync-legacy').checked;
+      const patch = {
+        questionType: $('fw-type').value,
+        level: $('fw-level').value,
+        shortAnswer: $('fw-short').value,
+        content_en: $('fw-cen').value,
+        content_zh: $('fw-czh').value,
+        answer_en: $('fw-aen').value,
+        answer_zh: $('fw-azh').value,
+        taxonomy: {
+          grade: (state.fwQuestion.taxonomy && state.fwQuestion.taxonomy.grade) || item.gradeFolder || '',
+          topic: $('fw-topic').value.trim()
+        }
+      };
+
+      const btn = $('fw-btn-save');
+      btn.disabled = true;
+      btn.textContent = '儲存中…';
+      try {
+        const res = await callApi('updateQuestion', {
+          fileId: item.fileId,
+          questionId: item.questionId,
+          patch: patch,
+          expectedRev: state.fwRev,
+          syncLegacy: syncLegacy,
+          source: 'desktop-flag-clear',
+          resolveFlag: true,
+          editNote: '清倉結案：' + (item.tags || '') + ' ' + (item.note || '')
+        });
+        state.totalFlagged = res.totalFlagged;
+        toast('✅ 已寫回原檔並結案！', 'ok');
+        await loadFlaggedQueue();
+        $('fw-editor-area').classList.add('hidden');
+        $('fw-loading').classList.add('hidden');
+        $('flag-ws-body').classList.add('hidden');
+        $('flag-ws-empty').classList.remove('hidden');
+        $('flag-list-col').classList.remove('hidden');
+        state.activeFlagItem = null;
+      } catch (err) {
+        if (err.code === 'CONFLICT') {
+          openConflictModal({
+            action: 'updateQuestion',
+            payload: {
+              fileId: item.fileId, questionId: item.questionId, patch: patch,
+              syncLegacy: syncLegacy, source: 'desktop-flag-clear', resolveFlag: true, forceOverwrite: true
+            }
+          }, err.data);
+        } else {
+          toast('儲存失敗：' + err.message, 'err');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 儲存並結案';
+      }
+    }
+
+    async function dismissFlagWithoutEdit() {
+      if (!state.activeFlagItem) return;
+      if (!confirm('確定唔修改題目、直接將此標記轉為「已解決」？')) return;
+      try {
+        const res = await callApi('resolveFlag', {
+          fileId: state.activeFlagItem.fileId,
+          questionId: state.activeFlagItem.questionId
+        });
+        state.totalFlagged = res.totalFlagged;
+        toast('已免改結案', 'ok');
+        state.activeFlagItem = null;
+        $('flag-ws-body').classList.add('hidden');
+        $('flag-ws-empty').classList.remove('hidden');
+        $('flag-list-col').classList.remove('hidden');
+        loadFlaggedQueue();
+      } catch (err) {
+        toast('操作失敗：' + err.message, 'err');
+      }
+    }
+
+    function applyRawJsonToStructured() {
+      const txt = $('fw-raw-json').value.trim();
+      const parsed = JSON.parse(txt);
+      if (!parsed || typeof parsed !== 'object') throw new Error('JSON 必須係一個物件');
+      // 保留不可變 id / figures
+      parsed.id = state.fwQuestion.id;
+      if (state.fwQuestion.figures !== undefined) parsed.figures = state.fwQuestion.figures;
+      state.fwQuestion = parsed;
+      populateFlagWorkspace(parsed);
+    }
+
+    // ==================== 一鍵複製 AI Prompt + 貼上套用 ====================
+    function buildAiPrompt(fileName, q, tags, note) {
+      return [
+        '你係香港中學數學 (S1–S6 / HKDSE) 題庫 QA 專家。請幫我修正以下單一條題目 JSON。',
+        '',
+        '【檔案】' + (fileName || ''),
+        '【題目 ID】' + (q.id || ''),
+        '【我標記的錯誤標籤】' + (tags || '（請全面核對數理與排版）'),
+        '【我的備註】' + (note || '請檢查題目、答案、LaTeX、中英一致性與 shortAnswer'),
+        '',
+        '【嚴格規則】',
+        '1. 絕對不可更改 id、figures、assetPath 或移除 {{fig_ref:...}}。',
+        '2. 核對所有計算、邏輯、MC 選項唯一正確性，移除任何 AI 自語草稿（例如 Wait, / Looking closely）。',
+        '3. 保持中英雙語（content_en / content_zh / answer_en / answer_zh）數值、單位與推導完全對齊，使用香港繁體書面語與 DSE 數學術語。',
+        '4. shortAnswer 規則：MC 只填單一大寫英文字母（如 "C"）；單一數值用合法 LaTeX（如 "$15\\\\text{ cm}$"）；分題保留 (a)(b)；證明題填 "(Proof / 證明題)"；絕不含 ** 或原始 \\n。',
+        '5. 換行請用 <br>，數學公式保持 $...$ / $$...$$。',
+        '6. 請只輸出修正後的【單一合法 JSON 物件】，不要附加多餘文字解釋，方便我一鍵貼回編輯器。',
+        '',
+        '【原題 JSON】',
+        '```json',
+        JSON.stringify(q, null, 2),
+        '```'
+      ].join('\n');
+    }
+
+    async function copyText(str, okMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+        toast(okMsg || '已複製到剪貼簿', 'ok');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast(okMsg || '已複製到剪貼簿', 'ok');
+      }
+    }
+
+    function applyPastedAiJson() {
+      const errBox = $('pm-error');
+      errBox.classList.add('hidden');
+      let raw = $('pm-input').value.trim();
+      // 自動剥除 ```json ... ```
+      raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstBrace = raw.indexOf('{');
+      const lastBrace = raw.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        raw = raw.slice(firstBrace, lastBrace + 1);
+      }
+      try {
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+          throw new Error('需要單一題目物件 {...}，不是陣列。');
+        }
+        // 強制保護不可變欄位
+        obj.id = state.fwQuestion.id;
+        if (state.fwQuestion.figures !== undefined) obj.figures = state.fwQuestion.figures;
+
+        $('fw-type').value = obj.questionType !== undefined ? String(obj.questionType) : $('fw-type').value;
+        $('fw-level').value = obj.level !== undefined ? String(obj.level) : $('fw-level').value;
+        if (obj.taxonomy && obj.taxonomy.topic) $('fw-topic').value = String(obj.taxonomy.topic);
+        if (obj.shortAnswer !== undefined) $('fw-short').value = String(obj.shortAnswer);
+        if (obj.content_en !== undefined) $('fw-cen').value = String(obj.content_en);
+        if (obj.content_zh !== undefined) $('fw-czh').value = String(obj.content_zh);
+        if (obj.answer_en !== undefined) $('fw-aen').value = String(obj.answer_en);
+        if (obj.answer_zh !== undefined) $('fw-azh').value = String(obj.answer_zh);
+        $('fw-raw-json').value = JSON.stringify(collectFlagPatchObject(), null, 2);
+
+        renderFlagPreview();
+        $('paste-modal').classList.add('hidden');
+        $('pm-input').value = '';
+        toast('✅ 已套用 AI JSON，請核對右欄預覽再儲存！', 'ok');
+      } catch (e) {
+        errBox.textContent = 'JSON 解析失敗：' + e.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 設定頁 ====================
+    function renderSettings() {
+      $('set-folder').textContent = state.rootFolderName || '—';
+      $('set-sheet').textContent = state.sheetName || '—';
+      $('set-url').textContent = (state.creds && state.creds.url) || '—';
+      $('pref-lang').value = state.prefs.lang;
+      $('pref-expand-sol').checked = Boolean(state.prefs.expandSol);
+      $('pref-auto-next').checked = Boolean(state.prefs.autoNext);
+      $('pref-sync-legacy').checked = Boolean(state.prefs.syncLegacy);
+      updateSyncUI();
+    }
+
+    function savePrefs() {
+      saveJson(STORE.PREFS, state.prefs);
+    }
+
+    // ==================== 啟動與事件綁定 ====================
+    function showLogin(msg) {
+      $('app-shell').classList.add('hidden');
+      $('login-screen').classList.remove('hidden');
+      if (state.creds && state.creds.url) $('login-url').value = state.creds.url;
+      if (msg) {
+        $('login-error').textContent = msg;
+        $('login-error').classList.remove('hidden');
+      } else {
+        $('login-error').classList.add('hidden');
+      }
+    }
+
+    async function bootApp() {
+      if (!state.creds || !state.creds.url || !state.creds.key) {
+        showLogin();
+        return;
+      }
+      $('login-screen').classList.add('hidden');
+      $('app-shell').classList.remove('hidden');
+      switchTab('files');
+      updateSyncUI();
+      try {
+        const ping = await callApi('ping');
+        state.rootFolderName = ping.rootFolderName || '';
+        state.sheetName = ping.sheetName || '';
+        state.totalFlagged = ping.flaggedCount || 0;
+        $('hdr-folder').textContent = state.rootFolderName || '已連線';
+        updateSyncUI();
+        await loadFiles(false);
+        if (state.queue.length > 0 && navigator.onLine) drainQueue();
+      } catch (err) {
+        if (err.code === 'UNAUTHORIZED' || err.code === 'CONFIG_MISSING') {
+          showLogin(err.message);
+        } else {
+          toast('暫時連唔到後端：' + err.message, 'warn');
+        }
+      }
+    }
+
+    function bindEvents() {
+      // Login
+      $('toggle-key-vis').addEventListener('click', () => {
+        const el = $('login-key');
+        const show = el.type === 'password';
+        el.type = show ? 'text' : 'password';
+        $('toggle-key-vis').textContent = show ? '隱藏' : '顯示';
+      });
+
+      $('login-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const url = $('login-url').value.trim();
+        const key = $('login-key').value.trim();
+        const btn = $('login-submit');
+        $('login-error').classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = '連線驗證中…';
+        state.creds = { url: url, key: key };
+        try {
+          const ping = await callApi('ping');
+          saveJson(STORE.CREDS, state.creds);
+          state.rootFolderName = ping.rootFolderName || '';
+          state.sheetName = ping.sheetName || '';
+          state.totalFlagged = ping.flaggedCount || 0;
+          toast('連線成功！(' + state.rootFolderName + ')', 'ok');
+          bootApp();
+        } catch (err) {
+          state.creds = null;
+          $('login-error').textContent = '連線失敗：' + err.message + '（請確認已發佈為 Web App 且「誰可以存取」揀咗「所有人」）';
+          $('login-error').classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '連線並開始核對';
+        }
+      });
+
+      // Nav tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Sync pill
+      $('sync-pill').addEventListener('click', () => {
+        if (state.queue.length > 0) drainQueue();
+        else toast('所有更改已同步 ✓', 'ok');
+      });
+
+      // Online listener
+      window.addEventListener('online', () => { updateSyncUI(); drainQueue(); });
+      window.addEventListener('offline', updateSyncUI);
+
+      // Files tab
+      $('file-search').addEventListener('input', e => {
+        state.fileSearch = e.target.value;
+        renderFilesList();
+      });
+      $('btn-refresh-files').addEventListener('click', () => loadFiles(true));
+      $('resume-btn').addEventListener('click', () => {
+        if (!state.lastFileInfo) return;
+        const match = state.files.find(f => f.id === state.lastFileInfo.id) || state.lastFileInfo;
+        openFileForReview(match, null);
+      });
+
+      // Review controls
+      $('btn-back-files').addEventListener('click', () => switchTab('files'));
+      $('rev-jump').addEventListener('change', e => {
+        const n = Number(e.target.value);
+        if (!n || n < 1 || n > state.questions.length) return;
+        state.activeReviewFilter = 'all';
+        $('rev-filter').value = 'all';
+        rebuildFilteredIndices();
+        state.viewPos = n - 1;
+        state.solExpanded = Boolean(state.prefs.expandSol);
+        renderCurrentQuestion();
+      });
+      $('rev-filter').addEventListener('change', e => {
+        state.activeReviewFilter = e.target.value;
+        rebuildFilteredIndices();
+        state.viewPos = 0;
+        renderCurrentQuestion();
+      });
+      $('btn-lang').addEventListener('click', () => {
+        const order = ['bi', 'zh', 'en'];
+        state.prefs.lang = order[(order.indexOf(state.prefs.lang) + 1) % order.length];
+        savePrefs();
+        renderCurrentQuestion();
+      });
+      $('btn-toggle-sol').addEventListener('click', () => {
+        state.solExpanded = !state.solExpanded;
+        renderCurrentQuestion();
+      });
+      $('btn-solution-accordion').addEventListener('click', () => {
+        state.solExpanded = !state.solExpanded;
+        renderCurrentQuestion();
+      });
+      $('q-id-copy').addEventListener('click', () => {
+        copyText($('q-id-copy').textContent, '已複製題目 ID');
+      });
+      $('btn-copy-q-ai').addEventListener('click', () => {
+        if (!state.currentFile || state.filteredIndices.length === 0) return;
+        const q = state.questions[state.filteredIndices[state.viewPos]];
+        const fl = state.openFlagMap.get(String(q.id));
+        copyText(buildAiPrompt(state.currentFile.name, q, fl && fl.tags, fl && fl.note), '已複製題目 Prompt 給 AI！');
+      });
+
+      // Review bottom bar
+      $('btn-prev').addEventListener('click', () => moveQuestion(-1));
+      $('btn-next').addEventListener('click', () => moveQuestion(1));
+      $('btn-mark-ok').addEventListener('click', markCurrentOk);
+      $('btn-quick-edit').addEventListener('click', openQuickEditModal);
+      $('btn-flag').addEventListener('click', openFlagModal);
+
+      // Edit Modal
+      $('em-close').addEventListener('click', () => $('edit-modal').classList.add('hidden'));
+      $('em-cancel').addEventListener('click', () => $('edit-modal').classList.add('hidden'));
+      $('em-save').addEventListener('click', saveQuickEdit);
+      document.querySelectorAll('.edit-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchEditTab(btn.getAttribute('data-etab')));
+      });
+      ['em-cen', 'em-czh', 'em-aen', 'em-azh', 'em-short'].forEach(id => {
+        $(id).addEventListener('focus', () => { state.activeEditTextarea = $(id); });
+      });
+      document.querySelectorAll('.latex-chip').forEach(btn => {
+        btn.addEventListener('click', () => insertAtCursor(state.activeEditTextarea, btn.getAttribute('data-ins')));
+      });
+
+      // Flag Modal
+      $('fm-close').addEventListener('click', () => $('flag-modal').classList.add('hidden'));
+      $('fm-cancel').addEventListener('click', () => $('flag-modal').classList.add('hidden'));
+      $('fm-save').addEventListener('click', saveFlag);
+
+      // Flagged Queue Tab
+      $('btn-refresh-flags').addEventListener('click', loadFlaggedQueue);
+      $('flag-filter-grade').addEventListener('change', renderFlagList);
+      $('flag-filter-tag').addEventListener('change', renderFlagList);
+      $('flag-show-resolved').addEventListener('change', loadFlaggedQueue);
+      $('flag-ws-back').addEventListener('click', () => {
+        $('flag-list-col').classList.remove('hidden');
+        $('flag-ws-body').classList.add('hidden');
+        $('flag-ws-empty').classList.remove('hidden');
+      });
+      $('fw-btn-copy-ai').addEventListener('click', () => {
+        if (!state.activeFlagItem || !state.fwQuestion) return;
+        const prompt = buildAiPrompt(state.activeFlagItem.fileName, collectFlagPatchObject(), state.activeFlagItem.tags, state.activeFlagItem.note);
+        copyText(prompt, '已打包並複製！直接貼去 Gemini 改');
+      });
+      $('fw-btn-paste-ai').addEventListener('click', () => {
+        $('pm-error').classList.add('hidden');
+        $('paste-modal').classList.remove('hidden');
+        $('pm-input').focus();
+      });
+      $('fw-btn-mode').addEventListener('click', () => setFlagEditMode(!state.fwRawMode));
+      $('fw-raw-apply').addEventListener('click', () => {
+        try {
+          applyRawJsonToStructured();
+          setFlagEditMode(false);
+          toast('已套用 Raw JSON 至預覽', 'ok');
+        } catch (e) {
+          toast('JSON 錯誤：' + e.message, 'err');
+        }
+      });
+      $('fw-btn-open-review').addEventListener('click', () => {
+        if (!state.activeFlagItem) return;
+        const fMeta = state.files.find(x => x.id === state.activeFlagItem.fileId) || {
+          id: state.activeFlagItem.fileId,
+          name: state.activeFlagItem.fileName,
+          gradeFolder: state.activeFlagItem.gradeFolder
+        };
+        openFileForReview(fMeta, state.activeFlagItem.questionId);
+      });
+      ['fw-cen', 'fw-czh', 'fw-aen', 'fw-azh', 'fw-short'].forEach(id => {
+        let timer = null;
+        $(id).addEventListener('input', () => {
+          clearTimeout(timer);
+          timer = setTimeout(renderFlagPreview, 220);
+        });
+      });
+      $('fw-btn-save').addEventListener('click', saveFlagWorkspace);
+      $('fw-btn-dismiss').addEventListener('click', dismissFlagWithoutEdit);
+
+      // Paste Modal
+      $('pm-close').addEventListener('click', () => $('paste-modal').classList.add('hidden'));
+      $('pm-cancel').addEventListener('click', () => $('paste-modal').classList.add('hidden'));
+      $('pm-apply').addEventListener('click', applyPastedAiJson);
+
+      // Conflict Modal
+      $('cf-keep-server').addEventListener('click', () => {
+        if (state.pendingConflict && state.queue.length > 0 && state.queue[0] === state.pendingConflict.queueItem) {
+          state.queue.shift();
+          saveJson(STORE.QUEUE, state.queue);
+        }
+        state.pendingConflict = null;
+        $('conflict-modal').classList.add('hidden');
+        toast('已保留雲端最新版', 'info');
+        if (state.currentFile) openFileForReview(state.currentFile, null);
+        drainQueue();
+      });
+      $('cf-force-local').addEventListener('click', () => {
+        if (state.pendingConflict) {
+          const item = state.pendingConflict.queueItem;
+          item.payload.forceOverwrite = true;
+          if (state.queue[0] !== item) state.queue.unshift(item);
+          saveJson(STORE.QUEUE, state.queue);
+        }
+        state.pendingConflict = null;
+        $('conflict-modal').classList.add('hidden');
+        drainQueue();
+      });
+
+      // Lightbox zoom delegation
+      document.addEventListener('click', e => {
+        const img = e.target.closest('img[data-zoom="1"]');
+        if (img) {
+          $('lb-img').src = img.src;
+          $('lightbox').classList.remove('hidden');
+        }
+      });
+      $('lb-close').addEventListener('click', () => $('lightbox').classList.add('hidden'));
+      $('lightbox').addEventListener('click', e => {
+        if (e.target === $('lightbox')) $('lightbox').classList.add('hidden');
+      });
+
+      // Settings
+      $('pref-lang').addEventListener('change', e => { state.prefs.lang = e.target.value; savePrefs(); });
+      $('pref-expand-sol').addEventListener('change', e => { state.prefs.expandSol = e.target.checked; savePrefs(); });
+      $('pref-auto-next').addEventListener('change', e => { state.prefs.autoNext = e.target.checked; savePrefs(); });
+      $('pref-sync-legacy').addEventListener('change', e => { state.prefs.syncLegacy = e.target.checked; savePrefs(); });
+
+      $('btn-test-ping').addEventListener('click', async () => {
+        try {
+          const p = await callApi('ping');
+          state.rootFolderName = p.rootFolderName || '';
+          state.sheetName = p.sheetName || '';
+          state.totalFlagged = p.flaggedCount || 0;
+          renderSettings();
+          toast('連線正常：' + p.rootFolderName, 'ok');
+        } catch (err) {
+          toast('測試失敗：' + err.message, 'err');
+        }
+      });
+      $('btn-logout').addEventListener('click', () => {
+        if (!confirm('確定登出並清除此裝置儲存的網址與密鑰？')) return;
+        localStorage.removeItem(STORE.CREDS);
+        state.creds = null;
+        showLogin();
+      });
+      $('btn-sync-now').addEventListener('click', drainQueue);
+      $('btn-export-queue').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.queue, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ned_qa_offline_queue.json';
+        a.click();
+      });
+      $('btn-clear-queue').addEventListener('click', () => {
+        if (!confirm('確定清空所有尚未同步的項目？')) return;
+        state.queue = [];
+        saveJson(STORE.QUEUE, state.queue);
+        updateSyncUI();
+      });
+
+      // Desktop Keyboard Shortcuts
+      document.addEventListener('keydown', e => {
+        if (state.activeTab !== 'review') return;
+        if (!$('edit-modal').classList.contains('hidden') || !$('flag-modal').classList.contains('hidden')) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowLeft') moveQuestion(-1);
+        else if (e.key === 'ArrowRight') moveQuestion(1);
+        else if (e.key === ' ') { e.preventDefault(); state.solExpanded = !state.solExpanded; renderCurrentQuestion(); }
+        else if (e.key.toLowerCase() === 'o') markCurrentOk();
+        else if (e.key.toLowerCase() === 'e') openQuickEditModal();
+        else if (e.key.toLowerCase() === 'f') openFlagModal();
+      });
+    }
+
+    bindEvents();
+    bootApp();
+  })();
+  </script>
+</body>
+</html>

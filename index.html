@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='72' font-family='sans-serif' font-weight='bold' fill='%2334d399'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
 
   <!-- Tailwind CSS -->
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=BOiySR295HcM__uMIQkr2RrgEPngpH_q1LX6-IhGnrisYz9bebgezWDm-xZj2HTWBnusXHYt4gxxWvefpog7X5Y4TyaCpY9eB-g__mAswagbAdbzIhzvChT2-FMT2qQ8ipbZpNpalsX6vLZ--4xV2Rd_gEkOA2FzyFv_DyBivxAp1kuExOsRFliScFXQ01dClLy7PfotEfvXkPx6OerURDUDpioU9fvBtUNNBFDBjRV5hWWQFs6JctokAwNXy7yp6svcwGK7-M1YzGjhV5S6FmkOBcfjW6vzCnhSPMf3f6MIS5vQ9te34Xy6EpQbsMMi" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM01USTFOMlJrWVdVeFpEUmlNamc1TURBd05qWXpORGxoT0RVd09EWXlaREEwTjJSaFl6RXlZV1F4WmpCa05XWVNDeElIRU5YUjZxcVNDaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=dVbD5XfbSHjBBnp49pcnpsF62G1SQyCL61ay3TQIfe9-vFdQfBuFvbiGo5P9FVj5X6P5X-BQt6RH7jCZV5rji5tQIOSJ9rDeGNcgfYZtY-kkcABlbaE8aMeZgb1g3uGjMXrMS5Zc2iYt3OEyuVNFHs-BYn10lV1eAuMOJV2xmGyOWdUObrH1mskokH64UdbKglBpZ4_UHaxeIRlN8gUC-WMkZAruH3Tn_3who-ajwX6UCthBtXscmi6OLFZOXIBqOep_6PN18dFSJMwb-7qQ7_c15IvYaBU1YiEaH3-F5KIA8UaUmEumZPrjKbc3i8tu" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaE9EVTFNbU01WWprMk1EVm1ZV1ExTURBd05qWXpOR0V3TWpOaU56ZG1NREEzWmpVMk9UQTNPRGd3WldabE5tUVNDeElIRU5YUjZxcVNDaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
   <!-- KaTeX 0.16.9 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -43,6 +43,7 @@
       line-height: 1.65;
     }
     .fig-card {
+      position: relative;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 0.75rem;
@@ -50,6 +51,50 @@
       margin: 0.5rem 0;
       display: inline-block;
       max-width: 100%;
+    }
+    .fig-edit-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 2;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .fig-edit-btn:hover { background: #4f46e5; }
+    .fig-edit-btn:active { transform: scale(0.95); }
+    .ie-mask {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.62);
+      pointer-events: none;
+    }
+    .ie-crop-box {
+      position: absolute;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.5);
+      cursor: move;
+      touch-action: none;
+      box-sizing: border-box;
+    }
+    .ie-handle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border: 2.5px solid #f59e0b;
+      border-radius: 3px;
+      touch-action: none;
+      box-sizing: border-box;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+    @media (pointer: coarse) {
+      .ie-handle { width: 20px; height: 20px; }
     }
     .fig-card img {
       max-height: 260px;
@@ -640,6 +685,10 @@
               <div class="text-[10px] font-bold text-emerald-700 mb-0.5">shortAnswer</div>
               <div id="em-prev-short" class="math-render font-bold text-emerald-950"></div>
             </div>
+            <div id="em-prev-extra-figs" class="hidden p-2.5 rounded-xl bg-white border border-dashed border-slate-300">
+              <div class="text-[10px] font-bold text-slate-500 mb-1">未在內文引用 {{fig_ref}} 的附圖</div>
+              <div id="em-prev-extra-figs-list" class="flex flex-wrap gap-2"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -729,8 +778,108 @@
     </div>
   </div>
 
+  <!-- ======================= 雲端圖片編輯器 Modal (對齊 6.4.10) ======================= -->
+  <div id="img-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-3">
+    <div class="bg-white w-full sm:max-w-4xl h-[96vh] sm:h-auto sm:max-h-[94vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- 頂欄 -->
+      <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-bold text-sm shrink-0">✂️ 編輯題目圖片</span>
+          <span id="ie-path-pill" class="text-[11px] font-mono bg-amber-500/20 text-amber-200 border border-amber-400/40 px-2 py-0.5 rounded-full truncate max-w-[180px] sm:max-w-md">—</span>
+        </div>
+        <button type="button" id="ie-close" class="w-8 h-8 rounded-lg hover:bg-white/15 text-lg leading-none shrink-0">×</button>
+      </div>
+
+      <!-- 工具按鈕列 -->
+      <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2 shrink-0">
+        <input id="ie-file-input" type="file" accept="image/*" class="hidden">
+        <button type="button" id="ie-btn-upload" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg">📤 上傳新圖替換</button>
+        <button type="button" id="ie-btn-paste" class="text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 px-3 py-1.5 rounded-lg">📋 貼上剪貼簿 (Ctrl+V)</button>
+        <button type="button" id="ie-btn-reset" class="text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">↺ 重設全圖框</button>
+        <button type="button" id="ie-btn-restore" class="text-xs font-bold bg-white border border-rose-300 hover:bg-rose-50 text-rose-700 px-3 py-1.5 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">⏪ 還原最初原圖</button>
+      </div>
+
+      <!-- 中段主捲動區 -->
+      <div class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 space-y-3">
+        <!-- 像素讀數與改動狀態 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="ie-dim-readout" class="font-mono font-semibold text-slate-700">裁剪區：— × — px（原圖 — × — px）</div>
+          <span id="ie-dirty-badge" class="hidden text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full">尚未寫回</span>
+        </div>
+
+        <!-- 裁剪舞台（支援拖放圖片、滑鼠／手指／iPad Pencil 拉框） -->
+        <div id="ie-drop-zone" class="relative bg-slate-900 rounded-xl p-3 sm:p-4 flex items-center justify-center min-h-[240px] max-h-[52vh] overflow-hidden border-2 border-slate-800">
+          <div id="ie-loading" class="text-sm text-slate-300 py-10">載入原圖中…</div>
+          <div id="ie-stage" class="hidden relative inline-block select-none touch-none max-w-full">
+            <img id="ie-img" src="" alt="編輯預覽" draggable="false" class="block max-w-full max-h-[46vh] w-auto h-auto bg-white select-none pointer-events-none">
+            <!-- 四邊遮罩 -->
+            <div id="ie-mask-t" class="ie-mask"></div>
+            <div id="ie-mask-b" class="ie-mask"></div>
+            <div id="ie-mask-l" class="ie-mask"></div>
+            <div id="ie-mask-r" class="ie-mask"></div>
+            <!-- 裁剪框 + 8 點控制方塊 -->
+            <div id="ie-crop-box" class="ie-crop-box" data-mode="move">
+              <div class="ie-handle" data-mode="nw" style="top:0;left:0;transform:translate(-50%,-50%);cursor:nwse-resize;"></div>
+              <div class="ie-handle" data-mode="n"  style="top:0;left:50%;transform:translate(-50%,-50%);cursor:ns-resize;"></div>
+              <div class="ie-handle" data-mode="ne" style="top:0;left:100%;transform:translate(-50%,-50%);cursor:nesw-resize;"></div>
+              <div class="ie-handle" data-mode="e"  style="top:50%;left:100%;transform:translate(-50%,-50%);cursor:ew-resize;"></div>
+              <div class="ie-handle" data-mode="se" style="top:100%;left:100%;transform:translate(-50%,-50%);cursor:nwse-resize;"></div>
+              <div class="ie-handle" data-mode="s"  style="top:100%;left:50%;transform:translate(-50%,-50%);cursor:ns-resize;"></div>
+              <div class="ie-handle" data-mode="sw" style="top:100%;left:0;transform:translate(-50%,-50%);cursor:nesw-resize;"></div>
+              <div class="ie-handle" data-mode="w"  style="top:50%;left:0;transform:translate(-50%,-50%);cursor:ew-resize;"></div>
+            </div>
+          </div>
+          <div id="ie-drop-hint" class="hidden pointer-events-none absolute inset-2 rounded-lg border-2 border-dashed border-amber-400 bg-slate-900/75 flex items-center justify-center text-amber-200 font-bold text-sm">放開以替換圖片</div>
+        </div>
+
+        <!-- 排版與顯示寬度列 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-bold text-slate-700">📐 圖片排版：</span>
+            <label class="flex items-center gap-1 cursor-pointer font-semibold text-slate-700">
+              <input type="radio" name="ie-layout-radio" value="center" class="accent-indigo-600"> 文末置中
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer font-semibold text-slate-700">
+              <input type="radio" name="ie-layout-radio" value="right" class="accent-indigo-600"> 題目右側並排
+            </label>
+            <select id="ie-layout-select" class="border border-slate-300 bg-white rounded-lg px-2 py-1 text-xs font-mono text-slate-700" title="進階排版選項">
+              <option value="center">center (置中)</option>
+              <option value="right">right (右側)</option>
+              <option value="left">left (左側)</option>
+              <option value="inline">inline (行內)</option>
+              <option value="bottom">bottom (底部)</option>
+              <option value="below">below (下方)</option>
+              <option value="top">top (上方)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2.5 min-w-[200px]">
+            <span class="font-bold text-slate-700 shrink-0">顯示寬度：</span>
+            <input id="ie-width-slider" type="range" min="10" max="100" step="1" value="40" class="flex-1 accent-indigo-600">
+            <span id="ie-width-label" class="font-mono font-bold text-indigo-700 w-9 text-right">40%</span>
+          </div>
+        </div>
+
+        <!-- 雲端儲存與備份狀態條 -->
+        <div id="ie-cloud-bar" class="bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-xs text-emerald-900 leading-relaxed flex flex-wrap items-center justify-between gap-2">
+          <span id="ie-cloud-status">☁️ 已連接 Google Drive：儲存時將原位覆蓋 <code class="bg-white/80 px-1 rounded">assets/</code> PNG，首次修改自動備份至 <code class="bg-white/80 px-1 rounded">_backup_assets/</code>。</span>
+          <span id="ie-size-est" class="font-mono text-[11px] font-bold text-emerald-800"></span>
+        </div>
+        <div id="ie-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+      </div>
+
+      <!-- 底部操作列 -->
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 pb-safe flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <button type="button" id="ie-btn-download" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">💾 下載同名 PNG</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="ie-cancel" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700">取消</button>
+          <button type="button" id="ie-save" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow disabled:opacity-50">✅ 套用並寫回 Drive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ======================= 圖片放大 Lightbox ======================= -->
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" role="dialog">
+  <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4" role="dialog">
     <button id="lb-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white text-2xl leading-none">×</button>
     <img id="lb-img" src="" alt="配圖放大預覽" class="max-w-full max-h-[90vh] bg-white rounded-lg p-2 object-contain">
   </div>
@@ -801,9 +950,11 @@
       activeEditTab: 'en',
       emPreviewCollapsed: false,
 
-      // 圖片 Base64 記憶體快取
+      // 圖片 Base64 記憶體快取與永久備份狀態
       assetCache: new Map(),
+      assetBackupMap: new Map(),
       assetPending: new Map(),
+      imgEditor: null,
 
       // 同步鎖
       syncing: false,
@@ -880,7 +1031,7 @@
     }
 
     // ==================== 安全渲染 HTML + KaTeX + 惰性配圖 ====================
-    function renderMathHtml(targetEl, rawText, figList, fileCtx, usedFigsOut) {
+    function renderMathHtml(targetEl, rawText, figList, fileCtx, usedFigsOut, opts) {
       const text = String(rawText == null ? '' : rawText);
       if (!text.trim()) {
         targetEl.innerHTML = '<span class="text-slate-400 italic text-xs">（空白）</span>';
@@ -936,7 +1087,7 @@
           return '<span class="inline-block text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-300 px-2 py-0.5 rounded my-1">⚠️ 找不到配圖定義：' + escHtml(fid) + '</span>';
         }
         if (usedFigsOut) usedFigsOut.add(fid);
-        return buildFigureSlotHtml(fg, fileCtx);
+        return buildFigureSlotHtml(fg, fileCtx, opts);
       });
 
       targetEl.innerHTML = work;
@@ -961,19 +1112,39 @@
       triggerLazyImages(targetEl);
     }
 
-    function buildFigureSlotHtml(fg, fileCtx) {
+    function buildFigureInnerHtml(dataUrl, label, figId, editable, editCtx, metaText, assetKey) {
+      const editBtn = editable
+        ? '<button type="button" class="fig-edit-btn js-fig-edit-btn" data-figid="' + escHtml(figId) + '" data-ctx="' + escHtml(editCtx) + '">✂️ 編圖</button>'
+        : '';
+      const cap = metaText ? (label + ' · ' + metaText) : label;
+      return editBtn
+        + '<img src="' + dataUrl + '" alt="' + escHtml(label) + '" data-zoom="1" data-asset-key="' + escHtml(assetKey) + '">'
+        + '<div class="text-[10px] text-slate-500 text-center mt-1">' + escHtml(cap) + '</div>';
+    }
+
+    function buildFigureSlotHtml(fg, fileCtx, opts) {
       const path = String(fg.assetPath || '');
       const baseId = (fileCtx && fileCtx.assetBaseFolderId) || '';
       const grade = (fileCtx && fileCtx.gradeFolder) || '';
-      const label = fg.originalLabel || fg.figId || 'Figure';
+      const figId = String(fg.figId || '');
+      const label = fg.originalLabel || figId || 'Figure';
+      const editable = Boolean(opts && opts.editableFigs && path && figId);
+      const editCtx = (opts && opts.editContext) || '';
+      const metaText = (editable && (fg.layout || fg.widthPct))
+        ? [fg.layout || '', fg.widthPct ? (fg.widthPct + '%') : ''].filter(Boolean).join(' ')
+        : '';
       const cacheKey = baseId + '::' + path;
       const cached = state.assetCache.get(cacheKey);
 
       if (cached) {
-        return '<div class="fig-card"><img src="' + cached + '" alt="' + escHtml(label) + '" data-zoom="1">'
-          + '<div class="text-[10px] text-slate-500 text-center mt-1">' + escHtml(label) + '</div></div>';
+        return '<div class="fig-card" data-asset-key="' + escHtml(cacheKey) + '">'
+          + buildFigureInnerHtml(cached, label, figId, editable, editCtx, metaText, cacheKey) + '</div>';
       }
-      return '<div class="fig-card js-fig-slot" data-base="' + escHtml(baseId) + '" data-grade="' + escHtml(grade) + '" data-path="' + escHtml(path) + '" data-label="' + escHtml(label) + '">'
+      return '<div class="fig-card js-fig-slot" data-base="' + escHtml(baseId) + '" data-grade="' + escHtml(grade)
+        + '" data-path="' + escHtml(path) + '" data-label="' + escHtml(label)
+        + '" data-figid="' + escHtml(figId) + '" data-editable="' + (editable ? '1' : '0')
+        + '" data-ctx="' + escHtml(editCtx) + '" data-meta="' + escHtml(metaText)
+        + '" data-asset-key="' + escHtml(cacheKey) + '">'
         + '<div class="text-xs text-slate-500 px-4 py-6 text-center">🖼️ 載入配圖中…<div class="text-[10px] font-mono text-slate-400 mt-1">' + escHtml(path) + '</div></div></div>';
     }
 
@@ -983,14 +1154,18 @@
         const grade = slot.getAttribute('data-grade');
         const path = slot.getAttribute('data-path');
         const label = slot.getAttribute('data-label');
+        const figId = slot.getAttribute('data-figid') || '';
+        const editable = slot.getAttribute('data-editable') === '1';
+        const editCtx = slot.getAttribute('data-ctx') || '';
+        const metaText = slot.getAttribute('data-meta') || '';
+        const assetKey = slot.getAttribute('data-asset-key') || (base + '::' + path);
         if (!path) {
           slot.innerHTML = '<div class="text-[11px] text-rose-600 p-2">⚠️ 缺少 assetPath</div>';
           return;
         }
         fetchAssetCached(base, grade, path).then(dataUrl => {
           if (!slot.isConnected) return;
-          slot.innerHTML = '<img src="' + dataUrl + '" alt="' + escHtml(label) + '" data-zoom="1">'
-            + '<div class="text-[10px] text-slate-500 text-center mt-1">' + escHtml(label) + '</div>';
+          slot.innerHTML = buildFigureInnerHtml(dataUrl, label, figId, editable, editCtx, metaText, assetKey);
           slot.classList.remove('js-fig-slot');
         }).catch(err => {
           if (!slot.isConnected) return;
@@ -1012,6 +1187,7 @@
         assetPath: assetPath
       }).then(res => {
         state.assetCache.set(key, res.dataUrl);
+        if (res.hasBackup !== undefined) state.assetBackupMap.set(key, Boolean(res.hasBackup));
         state.assetPending.delete(key);
         return res.dataUrl;
       }).catch(err => {
@@ -1020,6 +1196,14 @@
       });
       state.assetPending.set(key, p);
       return p;
+    }
+
+    function refreshAllRenderedAssetImgs(assetKey, newDataUrl) {
+      document.querySelectorAll('img[data-asset-key]').forEach(img => {
+        if (img.getAttribute('data-asset-key') === assetKey) {
+          img.src = newDataUrl;
+        }
+      });
     }
 
     function prefetchQuestionAssets(q, fileCtx) {
@@ -1603,9 +1787,19 @@
       const tab = state.activeEditTab || 'en';
       const figs = (state.editingTargetQ.q && state.editingTargetQ.q.figures) || [];
       const errBox = $('em-prev-err');
+      const editOpts = { editableFigs: true, editContext: 'quick' };
       const renderSafe = (el, text, fList) => {
         try {
-          renderMathHtml(el, text, fList, state.currentFile);
+          renderMathHtml(el, text, fList, state.currentFile, null, editOpts);
+        } catch (err) {
+          el.innerHTML = '<span class="text-xs text-rose-700 font-semibold">預覽渲染異常：' + escHtml(err.message || String(err)) + '</span>';
+        }
+      };
+
+      const usedFigs = new Set();
+      const renderSafeTracked = (el, text, fList) => {
+        try {
+          renderMathHtml(el, text, fList, state.currentFile, usedFigs, editOpts);
         } catch (err) {
           el.innerHTML = '<span class="text-xs text-rose-700 font-semibold">預覽渲染異常：' + escHtml(err.message || String(err)) + '</span>';
         }
@@ -1613,20 +1807,32 @@
 
       const checkPairs = [];
       if (tab === 'en') {
-        renderSafe($('em-prev-cen'), $('em-cen').value, figs);
+        renderSafeTracked($('em-prev-cen'), $('em-cen').value, figs);
         renderSafe($('em-prev-aen'), $('em-aen').value, []);
         renderSafe($('em-prev-short'), $('em-short').value, []);
         checkPairs.push(['content_en', $('em-cen').value], ['answer_en', $('em-aen').value], ['shortAnswer', $('em-short').value]);
       } else if (tab === 'zh') {
-        renderSafe($('em-prev-czh'), $('em-czh').value, figs);
+        renderSafeTracked($('em-prev-czh'), $('em-czh').value, figs);
         renderSafe($('em-prev-azh'), $('em-azh').value, []);
         renderSafe($('em-prev-short'), $('em-short').value, []);
         checkPairs.push(['content_zh', $('em-czh').value], ['answer_zh', $('em-azh').value], ['shortAnswer', $('em-short').value]);
       } else {
         renderSafe($('em-prev-short'), $('em-short').value, []);
-        renderSafe($('em-prev-cen'), $('em-cen').value, figs);
-        renderSafe($('em-prev-czh'), $('em-czh').value, figs);
+        renderSafeTracked($('em-prev-cen'), $('em-cen').value, figs);
+        renderSafeTracked($('em-prev-czh'), $('em-czh').value, figs);
         checkPairs.push(['shortAnswer', $('em-short').value], ['content_en', $('em-cen').value], ['content_zh', $('em-czh').value]);
+      }
+
+      const extraFigs = figs.filter(fg => fg && !usedFigs.has(String(fg.figId || '').trim()));
+      const exWrap = $('em-prev-extra-figs');
+      if (extraFigs.length > 0) {
+        exWrap.classList.remove('hidden');
+        const exList = $('em-prev-extra-figs-list');
+        exList.innerHTML = extraFigs.map(fg => buildFigureSlotHtml(fg, state.currentFile, editOpts)).join('');
+        triggerLazyImages(exList);
+      } else {
+        exWrap.classList.add('hidden');
+        $('em-prev-extra-figs-list').innerHTML = '';
       }
 
       const issues = detectLatexIssues(checkPairs);
@@ -1920,8 +2126,9 @@
 
     function renderFlagPreview() {
       const figs = (state.fwQuestion && state.fwQuestion.figures) || [];
-      renderMathHtml($('fw-prev-cen'), $('fw-cen').value, figs, state.fwFileCtx);
-      renderMathHtml($('fw-prev-czh'), $('fw-czh').value, figs, state.fwFileCtx);
+      const editOpts = { editableFigs: true, editContext: 'flag' };
+      renderMathHtml($('fw-prev-cen'), $('fw-cen').value, figs, state.fwFileCtx, null, editOpts);
+      renderMathHtml($('fw-prev-czh'), $('fw-czh').value, figs, state.fwFileCtx, null, editOpts);
       renderMathHtml($('fw-prev-short'), $('fw-short').value, [], state.fwFileCtx);
       renderMathHtml($('fw-prev-aen'), $('fw-aen').value, [], state.fwFileCtx);
       renderMathHtml($('fw-prev-azh'), $('fw-azh').value, [], state.fwFileCtx);
@@ -2120,6 +2327,445 @@
       } catch (e) {
         errBox.textContent = 'JSON 解析失敗：' + e.message;
         errBox.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 雲端圖片編輯器 (Crop / Upload / Paste / Restore / Layout) ====================
+    const IMG_MAX_BYTES = 4 * 1024 * 1024;
+    const ALLOWED_LAYOUTS = ['center', 'right', 'left', 'inline', 'bottom', 'below', 'top'];
+    let ieResizeObs = null;
+
+    function getIeFilename(assetPath) {
+      const p = String(assetPath || 'figure.png').split('/').filter(Boolean);
+      return p[p.length - 1] || 'figure.png';
+    }
+
+    function openImageEditor(editCtx, figId) {
+      const q = editCtx === 'flag' ? state.fwQuestion : (state.editingTargetQ && state.editingTargetQ.q);
+      const fileCtx = editCtx === 'flag' ? state.fwFileCtx : state.currentFile;
+      if (!q || !fileCtx || !Array.isArray(q.figures)) {
+        toast('找不到題目配圖資料', 'err');
+        return;
+      }
+      const fg = q.figures.find(x => x && String(x.figId).trim() === String(figId).trim());
+      if (!fg || !fg.assetPath) {
+        toast('找不到對應的 assetPath 定義', 'err');
+        return;
+      }
+
+      const baseId = fileCtx.assetBaseFolderId || '';
+      const grade = fileCtx.gradeFolder || '';
+      const assetKey = baseId + '::' + fg.assetPath;
+      const origLayout = ALLOWED_LAYOUTS.includes(String(fg.layout || '').toLowerCase())
+        ? String(fg.layout).toLowerCase()
+        : 'center';
+      const origWidth = Math.min(100, Math.max(10, Math.round(Number(fg.widthPct) || 40)));
+
+      state.imgEditor = {
+        editCtx: editCtx,
+        question: q,
+        fileCtx: fileCtx,
+        fg: fg,
+        assetKey: assetKey,
+        assetPath: fg.assetPath,
+        fileName: getIeFilename(fg.assetPath),
+        origLayout: origLayout,
+        origWidth: origWidth,
+        natW: 0,
+        natH: 0,
+        cropRect: { x: 0, y: 0, w: 0, h: 0 },
+        imageReplaced: false,
+        hasBackup: Boolean(state.assetBackupMap.get(assetKey)),
+        drag: null
+      };
+
+      $('ie-path-pill').textContent = fg.assetPath;
+      $('ie-error').classList.add('hidden');
+      $('ie-dirty-badge').classList.add('hidden');
+      $('ie-loading').textContent = '載入原圖中…';
+      $('ie-loading').classList.remove('hidden');
+      $('ie-stage').classList.add('hidden');
+      $('ie-size-est').textContent = '';
+
+      setIeLayoutControls(origLayout);
+      $('ie-width-slider').value = String(origWidth);
+      $('ie-width-label').textContent = origWidth + '%';
+      updateIeBackupUI();
+      $('img-editor-modal').classList.remove('hidden');
+
+      fetchAssetCached(baseId, grade, fg.assetPath).then(dataUrl => {
+        if (!state.imgEditor || state.imgEditor.assetKey !== assetKey) return;
+        state.imgEditor.hasBackup = Boolean(state.assetBackupMap.get(assetKey));
+        updateIeBackupUI();
+        loadIeImageSource(dataUrl, false);
+      }).catch(err => {
+        if (!state.imgEditor) return;
+        $('ie-loading').textContent = '載入失敗：' + (err.message || '無法讀取原圖');
+        showIeError('原圖載入失敗，你仍可直接「上傳新圖替換」或「Ctrl+V 貼上圖片」。');
+      });
+    }
+
+    function setIeLayoutControls(val) {
+      const v = ALLOWED_LAYOUTS.includes(val) ? val : 'center';
+      $('ie-layout-select').value = v;
+      document.querySelectorAll('input[name="ie-layout-radio"]').forEach(r => {
+        r.checked = (r.value === v);
+      });
+    }
+
+    function updateIeBackupUI() {
+      const ie = state.imgEditor;
+      if (!ie) return;
+      $('ie-btn-restore').disabled = !ie.hasBackup;
+      $('ie-cloud-status').innerHTML = ie.hasBackup
+        ? '☁️ 已連接 Google Drive：已有永久原圖備份（<code class="bg-white/80 px-1 rounded">_backup_assets/</code>），隨時可「還原最初原圖」。'
+        : '☁️ 已連接 Google Drive：儲存時將原位覆蓋 <code class="bg-white/80 px-1 rounded">assets/</code> PNG，首次修改自動備份至 <code class="bg-white/80 px-1 rounded">_backup_assets/</code>。';
+    }
+
+    function showIeError(msg) {
+      const box = $('ie-error');
+      box.textContent = '⚠️ ' + msg;
+      box.classList.remove('hidden');
+    }
+
+    function loadIeImageSource(dataUrl, isReplacement) {
+      const ie = state.imgEditor;
+      if (!ie) return;
+      $('ie-error').classList.add('hidden');
+      const img = $('ie-img');
+      img.onload = () => {
+        if (!state.imgEditor) return;
+        state.imgEditor.natW = img.naturalWidth;
+        state.imgEditor.natH = img.naturalHeight;
+        state.imgEditor.cropRect = { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+        if (isReplacement) state.imgEditor.imageReplaced = true;
+        $('ie-loading').classList.add('hidden');
+        $('ie-stage').classList.remove('hidden');
+        requestAnimationFrame(() => {
+          updateIeOverlay();
+          updateIeDirtyStatus();
+        });
+      };
+      img.onerror = () => {
+        showIeError('無法解碼此圖片，請改用 PNG 或 JPG 檔案。');
+      };
+      img.src = dataUrl;
+    }
+
+    function isIeFullCrop(ie) {
+      if (!ie || !ie.natW || !ie.natH) return true;
+      const r = ie.cropRect;
+      return Math.round(r.x) <= 0
+        && Math.round(r.y) <= 0
+        && Math.round(r.w) >= ie.natW
+        && Math.round(r.h) >= ie.natH;
+    }
+
+    function updateIeOverlay() {
+      const ie = state.imgEditor;
+      if (!ie || !ie.natW || !ie.natH) return;
+      const img = $('ie-img');
+      const dispW = img.clientWidth;
+      const dispH = img.clientHeight;
+      if (!dispW || !dispH) return;
+
+      const sx = dispW / ie.natW;
+      const sy = dispH / ie.natH;
+      const r = ie.cropRect;
+      const x = Math.max(0, Math.min(dispW, r.x * sx));
+      const y = Math.max(0, Math.min(dispH, r.y * sy));
+      const w = Math.max(0, Math.min(dispW - x, r.w * sx));
+      const h = Math.max(0, Math.min(dispH - y, r.h * sy));
+
+      const box = $('ie-crop-box');
+      box.style.left = x + 'px';
+      box.style.top = y + 'px';
+      box.style.width = w + 'px';
+      box.style.height = h + 'px';
+
+      const mt = $('ie-mask-t');
+      mt.style.left = '0px'; mt.style.top = '0px'; mt.style.width = dispW + 'px'; mt.style.height = y + 'px';
+      const mb = $('ie-mask-b');
+      mb.style.left = '0px'; mb.style.top = (y + h) + 'px'; mb.style.width = dispW + 'px'; mb.style.height = Math.max(0, dispH - y - h) + 'px';
+      const ml = $('ie-mask-l');
+      ml.style.left = '0px'; ml.style.top = y + 'px'; ml.style.width = x + 'px'; ml.style.height = h + 'px';
+      const mr = $('ie-mask-r');
+      mr.style.left = (x + w) + 'px'; mr.style.top = y + 'px'; mr.style.width = Math.max(0, dispW - x - w) + 'px'; mr.style.height = h + 'px';
+
+      $('ie-dim-readout').textContent = '裁剪區：' + Math.round(r.w) + ' × ' + Math.round(r.h) + ' px（原圖 ' + ie.natW + ' × ' + ie.natH + ' px）';
+    }
+
+    function updateIeDirtyStatus() {
+      const ie = state.imgEditor;
+      if (!ie) return;
+      const pixelChanged = ie.imageReplaced || !isIeFullCrop(ie);
+      const curLayout = $('ie-layout-select').value;
+      const curWidth = Number($('ie-width-slider').value);
+      const metaChanged = (curLayout !== ie.origLayout || curWidth !== ie.origWidth);
+      const badge = $('ie-dirty-badge');
+      if (pixelChanged && metaChanged) {
+        badge.textContent = '已改圖＋排版（未寫回）';
+        badge.classList.remove('hidden');
+      } else if (pixelChanged) {
+        badge.textContent = '已改圖（未寫回）';
+        badge.classList.remove('hidden');
+      } else if (metaChanged) {
+        badge.textContent = '已改排版（未寫回）';
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function exportIeCroppedPngDataUrl() {
+      const ie = state.imgEditor;
+      if (!ie || !ie.natW || !ie.natH) throw new Error('尚未載入圖片');
+      const img = $('ie-img');
+      const sx = Math.max(0, Math.round(ie.cropRect.x));
+      const sy = Math.max(0, Math.round(ie.cropRect.y));
+      const sw = Math.max(1, Math.min(ie.natW - sx, Math.round(ie.cropRect.w)));
+      const sh = Math.max(1, Math.min(ie.natH - sy, Math.round(ie.cropRect.h)));
+      const canvas = document.createElement('canvas');
+      canvas.width = sw;
+      canvas.height = sh;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, sw, sh);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+      return canvas.toDataURL('image/png');
+    }
+
+    function estimateDataUrlBytes(dataUrl) {
+      const idx = dataUrl.indexOf(',');
+      const b64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+      return Math.floor(b64.length * 0.75);
+    }
+
+    function loadIeBlob(blob) {
+      if (!blob || !blob.type.startsWith('image/')) {
+        showIeError('請選擇或貼上有效的圖片檔案（PNG / JPG / WebP）。');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = ev => loadIeImageSource(ev.target.result, true);
+      reader.onerror = () => showIeError('讀取圖片失敗');
+      reader.readAsDataURL(blob);
+    }
+
+    function onIePointerDown(e) {
+      const ie = state.imgEditor;
+      if (!ie || !ie.natW || !ie.natH) return;
+      const target = e.target.closest('[data-mode]');
+      if (!target) return;
+      const mode = target.getAttribute('data-mode');
+      const img = $('ie-img');
+      if (!img.clientWidth || !img.clientHeight) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      ie.drag = {
+        mode: mode,
+        startX: e.clientX,
+        startY: e.clientY,
+        dispW: img.clientWidth,
+        dispH: img.clientHeight,
+        startRect: Object.assign({}, ie.cropRect),
+        pointerId: e.pointerId
+      };
+      if (target.setPointerCapture) {
+        try { target.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      window.addEventListener('pointermove', onIePointerMove);
+      window.addEventListener('pointerup', onIePointerUp);
+      window.addEventListener('pointercancel', onIePointerUp);
+    }
+
+    function onIePointerMove(e) {
+      const ie = state.imgEditor;
+      if (!ie || !ie.drag) return;
+      const d = ie.drag;
+      const dx = (e.clientX - d.startX) * (ie.natW / d.dispW);
+      const dy = (e.clientY - d.startY) * (ie.natH / d.dispH);
+      const sr = d.startRect;
+      const minSize = Math.min(24, ie.natW, ie.natH);
+
+      let l = sr.x, t = sr.y, r = sr.x + sr.w, b = sr.y + sr.h;
+      if (d.mode === 'move') {
+        const nx = Math.max(0, Math.min(ie.natW - sr.w, sr.x + dx));
+        const ny = Math.max(0, Math.min(ie.natH - sr.h, sr.y + dy));
+        ie.cropRect = { x: nx, y: ny, w: sr.w, h: sr.h };
+      } else {
+        if (d.mode.includes('w')) l = Math.max(0, Math.min(r - minSize, sr.x + dx));
+        if (d.mode.includes('e')) r = Math.min(ie.natW, Math.max(l + minSize, sr.x + sr.w + dx));
+        if (d.mode.includes('n')) t = Math.max(0, Math.min(b - minSize, sr.y + dy));
+        if (d.mode.includes('s')) b = Math.min(ie.natH, Math.max(t + minSize, sr.y + sr.h + dy));
+        ie.cropRect = { x: l, y: t, w: r - l, h: b - t };
+      }
+      updateIeOverlay();
+      updateIeDirtyStatus();
+    }
+
+    function onIePointerUp() {
+      if (state.imgEditor) state.imgEditor.drag = null;
+      window.removeEventListener('pointermove', onIePointerMove);
+      window.removeEventListener('pointerup', onIePointerUp);
+      window.removeEventListener('pointercancel', onIePointerUp);
+    }
+
+    function closeImageEditor() {
+      onIePointerUp();
+      $('img-editor-modal').classList.add('hidden');
+      state.imgEditor = null;
+    }
+
+    function syncFigureMetaToLocalState(fileId, questionId, figId, layout, widthPct, newRev) {
+      const applyToQ = (qObj) => {
+        if (!qObj || String(qObj.id) !== String(questionId) || !Array.isArray(qObj.figures)) return;
+        const target = qObj.figures.find(x => x && String(x.figId).trim() === String(figId).trim());
+        if (target) {
+          target.layout = layout;
+          target.widthPct = widthPct;
+        }
+      };
+      if (state.editingTargetQ && state.currentFile && state.currentFile.id === fileId) {
+        applyToQ(state.editingTargetQ.q);
+      }
+      if (state.fwQuestion && state.fwFileCtx && state.fwFileCtx.id === fileId) {
+        applyToQ(state.fwQuestion);
+        if (newRev) state.fwRev = newRev;
+      }
+      if (state.currentFile && state.currentFile.id === fileId) {
+        const hit = state.questions.find(x => x && String(x.id) === String(questionId));
+        applyToQ(hit);
+        if (newRev) state.revs[String(questionId)] = newRev;
+      }
+    }
+
+    async function saveImageEditor() {
+      const ie = state.imgEditor;
+      if (!ie) return;
+      $('ie-error').classList.add('hidden');
+
+      const curLayout = $('ie-layout-select').value;
+      const curWidth = Math.min(100, Math.max(10, Math.round(Number($('ie-width-slider').value) || 40)));
+      const pixelChanged = ie.imageReplaced || !isIeFullCrop(ie);
+      const metaChanged = (curLayout !== ie.origLayout || curWidth !== ie.origWidth);
+
+      if (!pixelChanged && !metaChanged) {
+        toast('未有任何修改', 'info');
+        closeImageEditor();
+        return;
+      }
+      if (!navigator.onLine) {
+        showIeError('目前離線，圖片暫不支援離線佇列寫回。請先按「下載同名 PNG」留底，有網時再試。');
+        return;
+      }
+
+      const btn = $('ie-save');
+      btn.disabled = true;
+      btn.textContent = '寫回 Drive 中…';
+      let savedImg = false;
+      let savedMeta = false;
+
+      try {
+        if (pixelChanged) {
+          const newDataUrl = exportIeCroppedPngDataUrl();
+          const estBytes = estimateDataUrlBytes(newDataUrl);
+          $('ie-size-est').textContent = 'PNG 約 ' + formatBytes(estBytes);
+          if (estBytes > IMG_MAX_BYTES) {
+            showIeError('裁剪後 PNG 約 ' + (estBytes / 1048576).toFixed(2) + ' MB，超過 4MB 安全上限。請裁細範圍或先壓縮再上傳，亦可先「下載同名 PNG」。');
+            return;
+          }
+          const imgRes = await callApi('updateAsset', {
+            assetBaseFolderId: ie.fileCtx.assetBaseFolderId || '',
+            gradeFolder: ie.fileCtx.gradeFolder || '',
+            assetPath: ie.assetPath,
+            dataUrl: newDataUrl,
+            fileId: ie.fileCtx.id || '',
+            fileName: ie.fileCtx.name || '',
+            questionId: String(ie.question.id || ''),
+            source: ie.editCtx === 'flag' ? 'desktop-img-edit' : 'quick-img-edit'
+          });
+          state.assetCache.set(ie.assetKey, newDataUrl);
+          state.assetBackupMap.set(ie.assetKey, Boolean(imgRes.hasBackup));
+          refreshAllRenderedAssetImgs(ie.assetKey, newDataUrl);
+          ie.hasBackup = true;
+          ie.imageReplaced = false;
+          savedImg = true;
+        }
+
+        if (metaChanged) {
+          const qid = String(ie.question.id || '');
+          const expRev = ie.editCtx === 'flag' ? (state.fwRev || '') : (state.revs[qid] || '');
+          const metaRes = await callApi('updateQuestion', {
+            fileId: ie.fileCtx.id,
+            questionId: qid,
+            patch: { figures: [{ figId: ie.fg.figId, layout: curLayout, widthPct: curWidth }] },
+            expectedRev: expRev,
+            syncLegacy: false,
+            source: ie.editCtx === 'flag' ? 'desktop-img-meta' : 'quick-img-meta',
+            resolveFlag: false,
+            editNote: '圖片排版更新：' + ie.fg.figId + ' (' + curLayout + ' / ' + curWidth + '%)'
+          });
+          syncFigureMetaToLocalState(ie.fileCtx.id, qid, ie.fg.figId, curLayout, curWidth, metaRes.rev);
+          savedMeta = true;
+        }
+
+        if (ie.editCtx === 'quick' && !$('edit-modal').classList.contains('hidden')) {
+          renderQuickEditPreview();
+        } else if (ie.editCtx === 'flag' && !$('flag-ws-body').classList.contains('hidden')) {
+          renderFlagPreview();
+          if (state.fwRawMode) $('fw-raw-json').value = JSON.stringify(collectFlagPatchObject(), null, 2);
+        }
+
+        const msgParts = [];
+        if (savedImg) msgParts.push('PNG 已寫回 assets/');
+        if (savedMeta) msgParts.push('排版已更新 JSON');
+        toast('✅ ' + msgParts.join(' · '), 'ok');
+        closeImageEditor();
+      } catch (err) {
+        if (savedImg && err.code === 'CONFLICT') {
+          showIeError('PNG 已寫回 assets/，但更新排版 JSON 時偵測到版本衝突（請重開此題再調排版）。');
+        } else {
+          showIeError(err.message || '寫回失敗，請檢查 Apps Script 是否已啟用 Drive API 服務並重新部署新版本。');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✅ 套用並寫回 Drive';
+      }
+    }
+
+    async function restoreImageEditorOriginal() {
+      const ie = state.imgEditor;
+      if (!ie) return;
+      if (!ie.hasBackup) {
+        showIeError('此圖片尚未建立永久原圖備份（首次覆蓋後才會自動產生）。');
+        return;
+      }
+      if (!confirm('確定從 _backup_assets/ 還原最原始圖片並覆蓋目前 assets/ 圖檔？')) return;
+      const btn = $('ie-btn-restore');
+      btn.disabled = true;
+      btn.textContent = '還原中…';
+      try {
+        const res = await callApi('restoreAsset', {
+          assetBaseFolderId: ie.fileCtx.assetBaseFolderId || '',
+          gradeFolder: ie.fileCtx.gradeFolder || '',
+          assetPath: ie.assetPath,
+          fileId: ie.fileCtx.id || '',
+          fileName: ie.fileCtx.name || '',
+          questionId: String(ie.question.id || '')
+        });
+        state.assetCache.set(ie.assetKey, res.dataUrl);
+        state.assetBackupMap.set(ie.assetKey, true);
+        refreshAllRenderedAssetImgs(ie.assetKey, res.dataUrl);
+        ie.imageReplaced = false;
+        loadIeImageSource(res.dataUrl, false);
+        toast('✅ 已還原最初原圖！', 'ok');
+      } catch (err) {
+        showIeError(err.message || '還原失敗');
+      } finally {
+        btn.textContent = '⏪ 還原最初原圖';
+        updateIeBackupUI();
       }
     }
 
@@ -2394,14 +3040,128 @@
         drainQueue();
       });
 
-      // Lightbox zoom delegation
+      // Image Editor buttons & delegated trigger
       document.addEventListener('click', e => {
+        const editBtn = e.target.closest('.js-fig-edit-btn');
+        if (editBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          openImageEditor(editBtn.getAttribute('data-ctx') || 'quick', editBtn.getAttribute('data-figid') || '');
+          return;
+        }
         const img = e.target.closest('img[data-zoom="1"]');
         if (img) {
           $('lb-img').src = img.src;
           $('lightbox').classList.remove('hidden');
         }
       });
+      $('ie-close').addEventListener('click', closeImageEditor);
+      $('ie-cancel').addEventListener('click', closeImageEditor);
+      $('ie-save').addEventListener('click', saveImageEditor);
+      $('ie-btn-restore').addEventListener('click', restoreImageEditorOriginal);
+      $('ie-btn-upload').addEventListener('click', () => $('ie-file-input').click());
+      $('ie-file-input').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) loadIeBlob(f);
+        e.target.value = '';
+      });
+      $('ie-btn-paste').addEventListener('click', async () => {
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+          toast('瀏覽器不支援直接讀剪貼簿，請直接按 Ctrl+V（或 Cmd+V）貼上圖片', 'warn');
+          return;
+        }
+        try {
+          const items = await navigator.clipboard.read();
+          for (const it of items) {
+            const imgType = it.types.find(t => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await it.getType(imgType);
+              loadIeBlob(blob);
+              toast('已貼上剪貼簿圖片', 'ok');
+              return;
+            }
+          }
+          toast('剪貼簿入面冇圖片，請先截圖或複製圖片', 'warn');
+        } catch (_) {
+          toast('請直接按 Ctrl+V（或 Cmd+V）貼上圖片', 'warn');
+        }
+      });
+      $('ie-btn-reset').addEventListener('click', () => {
+        const ie = state.imgEditor;
+        if (!ie || !ie.natW) return;
+        ie.cropRect = { x: 0, y: 0, w: ie.natW, h: ie.natH };
+        updateIeOverlay();
+        updateIeDirtyStatus();
+      });
+      $('ie-btn-download').addEventListener('click', () => {
+        const ie = state.imgEditor;
+        if (!ie) return;
+        try {
+          const url = exportIeCroppedPngDataUrl();
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = ie.fileName || 'figure.png';
+          a.click();
+          toast('已下載 ' + (ie.fileName || 'figure.png'), 'ok');
+        } catch (err) {
+          showIeError(err.message);
+        }
+      });
+      $('ie-crop-box').addEventListener('pointerdown', onIePointerDown);
+      document.querySelectorAll('input[name="ie-layout-radio"]').forEach(r => {
+        r.addEventListener('change', () => {
+          $('ie-layout-select').value = r.value;
+          updateIeDirtyStatus();
+        });
+      });
+      $('ie-layout-select').addEventListener('change', e => {
+        setIeLayoutControls(e.target.value);
+        updateIeDirtyStatus();
+      });
+      $('ie-width-slider').addEventListener('input', e => {
+        $('ie-width-label').textContent = e.target.value + '%';
+        updateIeDirtyStatus();
+      });
+      const dz = $('ie-drop-zone');
+      ['dragenter', 'dragover'].forEach(evName => {
+        dz.addEventListener(evName, e => {
+          e.preventDefault();
+          $('ie-drop-hint').classList.remove('hidden');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evName => {
+        dz.addEventListener(evName, e => {
+          e.preventDefault();
+          if (evName === 'drop' || !dz.contains(e.relatedTarget)) {
+            $('ie-drop-hint').classList.add('hidden');
+          }
+        });
+      });
+      dz.addEventListener('drop', e => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) loadIeBlob(f);
+      });
+      document.addEventListener('paste', e => {
+        if ($('img-editor-modal').classList.contains('hidden')) return;
+        const items = (e.clipboardData && e.clipboardData.items) || [];
+        for (const it of items) {
+          if (it.type && it.type.startsWith('image/')) {
+            e.preventDefault();
+            loadIeBlob(it.getAsFile());
+            toast('已貼上剪貼簿圖片', 'ok');
+            return;
+          }
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (!$('img-editor-modal').classList.contains('hidden')) updateIeOverlay();
+      });
+      if (typeof ResizeObserver !== 'undefined') {
+        ieResizeObs = new ResizeObserver(() => {
+          if (!$('img-editor-modal').classList.contains('hidden')) updateIeOverlay();
+        });
+        ieResizeObs.observe($('ie-img'));
+      }
       $('lb-close').addEventListener('click', () => $('lightbox').classList.add('hidden'));
       $('lightbox').addEventListener('click', e => {
         if (e.target === $('lightbox')) $('lightbox').classList.add('hidden');
@@ -2449,7 +3209,7 @@
       // Desktop Keyboard Shortcuts
       document.addEventListener('keydown', e => {
         if (state.activeTab !== 'review') return;
-        if (!$('edit-modal').classList.contains('hidden') || !$('flag-modal').classList.contains('hidden')) return;
+        if (!$('img-editor-modal').classList.contains('hidden') || !$('edit-modal').classList.contains('hidden') || !$('flag-modal').classList.contains('hidden')) return;
         const tag = (document.activeElement && document.activeElement.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         if (e.key === 'ArrowLeft') moveQuestion(-1);
